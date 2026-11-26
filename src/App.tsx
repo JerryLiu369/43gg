@@ -91,8 +91,8 @@ export default function App() {
 
   useEffect(() => {
     document.title = activeApp
-      ? `${activeApp.title} · 43gg 小游戏`
-      : '43gg 小游戏';
+      ? `${activeApp.title} · 43gg 大游戏`
+      : '43gg 大游戏';
     if (activeApp) {
       recordLastPlayedApp(activeApp.id);
     }

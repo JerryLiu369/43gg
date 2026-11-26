@@ -79,7 +79,7 @@ export interface WorkspaceAppEntry {
 }
 
 /**
- * Single registration list for all mini-games hosted inside the 43gg portal shell.
+ * Single registration list for all games hosted inside the 43gg 大游戏 portal shell.
  *
  * Adding a new game:
  * - React game: place component under `src/apps/<slug>/`, then add one entry with `kind: 'react-lazy'` and `loader`.
@@ -275,6 +275,24 @@ export const APP_REGISTRY: WorkspaceAppEntry[] = [
     loader: () => import('./ember-forge/EmberForgeApp.tsx'),
     sourceDir: 'src/apps/ember-forge',
     addedAt: '2026-11-18',
+  },
+  {
+    id: 'symphony-raid',
+    title: '回响圣咏',
+    subtitle: '时空叠影 · 一人成军四重奏首领战',
+    description:
+      '每轮 16 秒乐章将走位与特技录为真实残影，一人集结圣盾、猎手、司祭、星导四重奏，双印破甲、棱门裂变、逆命救赎讨伐圣堂巨像。',
+    author: 'JerryLiu369',
+    model: 'Gemini 4 Carbon',
+    highlights: ['四轨时空自协同团本', '四声部动态交响', '逆命改写历史'],
+    techLabel: '时空团本',
+    tags: ['时空回环', '首领讨伐', '自协同动作', '动态交响'],
+    category: 'action',
+    accent: 'amber',
+    kind: 'react-lazy',
+    loader: () => import('./symphony-raid/SymphonyRaidApp.tsx'),
+    sourceDir: 'src/apps/symphony-raid',
+    addedAt: '2026-11-25',
   },
 ];
 

@@ -1,10 +1,10 @@
-# 43gg 小游戏
+# 43gg 大游戏
 
-免安装、点开即玩的网页小游戏合集。每款游戏都可以在桌面和手机上玩，内置新手引导和三档难度，进度自动保存在本地浏览器里。
+免安装、点开即玩的网页精品大游戏合集——从玩法深度、美术建模光影到动作打击演出，全面对标大型 3A 与顶尖独立游戏标准，拒绝凑数低质小游戏。每款作品均原生适配桌面键鼠与手机触屏，内置交互式实战新手指引和三档难度，进度自动保存在本地浏览器里。
 
 **在线游玩：<https://jerryliu369.github.io/43gg/>**
 
-[![43gg 小游戏大厅](docs/images/hub.png)](https://jerryliu369.github.io/43gg/)
+[![43gg 大游戏大厅](docs/images/hub.png)](https://jerryliu369.github.io/43gg/)
 
 ## 游戏列表
 
@@ -21,6 +21,7 @@
 | 经纬铁道 | 版图策略 | 攒同色车厢卡在欧陆版图上修铁路，开隧道、搭渡轮、设车站，连通手中车票（单机对战 1–4 AI）。 | JerryLiu369 / Claude Opus 5.5 | [开始](https://jerryliu369.github.io/43gg/?app=meridian-rails) |
 | 方寸山河 | 板块拼接 | 拼方寸地块连成城池、驿道、寺院与田野，派随从抢地盘，十一个规则模块可自由搭配（2–6 位真人与电脑同屏混战）。 | JerryLiu369 / Claude Opus 5.5 | [开始](https://jerryliu369.github.io/43gg/?app=fangcun-realms) |
 | 炽穹弹炉 | 物理肉鸽 | 物理弹射青铜符钉攒连击，半空鼓风磁冲主动控球，锻造八种弹丸与十二件圣物讨伐三幕玄铁饕餮。 | JerryLiu369 / Gemini 4 Neon | [开始](https://jerryliu369.github.io/43gg/?app=ember-forge) |
+| 回响圣咏 | 3D 时空团本 | 一人成军四重奏 3D 圣堂首领战：每轮 16 秒乐章将走位与特技录为星魂残影，集结圣卫、猎手、司祭、星导双印破甲、棱门裂变、逆命救赎讨伐三幕圣堂巨像。 | JerryLiu369 / Gemini 4 Carbon | [开始](https://jerryliu369.github.io/43gg/?app=symphony-raid) |
 
 ## 本地运行
 

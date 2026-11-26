@@ -38,6 +38,7 @@ test('APP_REGISTRY keeps every published app id and each entry has valid metadat
     'meridian-rails',
     'fangcun-realms',
     'ember-forge',
+    'symphony-raid',
   ];
   for (const id of PUBLISHED_IDS) {
     const resolved = resolveAppId(id);
@@ -92,6 +93,8 @@ test('APP_REGISTRY keeps every published app id and each entry has valid metadat
   assert.equal(getAppById('meridian-rails')?.kind, 'react-lazy');
   assert.equal(getAppById('fangcun-realms')?.kind, 'react-lazy');
   assert.equal(getAppById('inch-of-shade')?.kind, 'react-lazy');
+  assert.equal(getAppById('ember-forge')?.kind, 'react-lazy');
+  assert.equal(getAppById('symphony-raid')?.kind, 'react-lazy');
   assert.equal(getAppById('ds-stage'), null);
   assert.equal(getAppById('unknown-app'), null);
 });
@@ -222,6 +225,7 @@ test('workspace enforces vendored KFL skill, AGENTS.md memory bank, kfl-spec.md,
   assert.match(readme, /方寸山河/);
   assert.match(readme, /寸阴/);
   assert.match(readme, /炽穹弹炉/);
+  assert.match(readme, /回响圣咏/);
   assert.match(readme, /skills\/kasidia-frontend-law\/SKILL\.md/);
   assert.match(readme, /AGENTS\.md/);
   assert.doesNotMatch(readme, /README_zh\.md/);
@@ -314,9 +318,18 @@ test('hubProgress reads real local milestones safely and ignores unplayed or mal
     bestScore: 3120,
     highestStageReached: 6,
   }));
+  store.set('43gg.symphony_raid.meta.v1', JSON.stringify({
+    version: 1,
+    highestUnlockedEncounter: 2,
+    runsPlayed: 3,
+    victories: 1,
+    bestScore: 5840,
+    bestEncore: 2,
+  }));
 
   const snap = readHubSnapshot(VALID_IDS, mockStorage);
   assert.equal(snap.lastPlayedAppId, 'xuanji-breach');
+  assert.match(snap.progressByAppId['symphony-raid'], /已讨伐通关 1 次 · 终曲返场 \+2/);
   assert.match(snap.progressByAppId['ember-forge'], /已通关 1 次 · 最高 3120 分/);
   assert.match(snap.progressByAppId['inch-of-shade'], /已叼到 2 \/ 20 条鱼干 · 「妙」印 1/);
   assert.match(snap.progressByAppId['moon-mirror'], /已唤醒 2 \/ 9 座夜庭/);

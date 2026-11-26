@@ -1,6 +1,6 @@
 {
-  "name": "43gg 小游戏",
-  "description": "43gg 小游戏：免安装、点开即玩的网页小游戏合集，桌面和手机都能玩，进度自动保存在本地。",
+  "name": "43gg 大游戏",
+  "description": "43gg 大游戏：免安装、点开即玩的网页精品大游戏合集，桌面和手机都能玩，进度自动保存在本地。",
   "requestFramePermissions": [],
   "majorCapabilities": [
     "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"

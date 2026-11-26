@@ -389,6 +389,36 @@ function summarizeEmberForge(storage: StorageReader): string | null {
   return null;
 }
 
+function summarizeSymphonyRaid(storage: StorageReader): string | null {
+  const meta = safeParseJson<{
+    highestUnlockedEncounter?: unknown;
+    runsPlayed?: unknown;
+    victories?: unknown;
+    bestScore?: unknown;
+    bestEncore?: unknown;
+  }>(storage.getItem('43gg.symphony_raid.meta.v1'));
+  if (!meta) return null;
+
+  const victories = typeof meta.victories === 'number' ? Math.floor(meta.victories) : 0;
+  const bestScore = typeof meta.bestScore === 'number' ? Math.floor(meta.bestScore) : 0;
+  const runsPlayed = typeof meta.runsPlayed === 'number' ? Math.floor(meta.runsPlayed) : 0;
+  const bestEncore = typeof meta.bestEncore === 'number' ? Math.floor(meta.bestEncore) : 0;
+  const unlocked =
+    typeof meta.highestUnlockedEncounter === 'number'
+      ? Math.max(0, Math.floor(meta.highestUnlockedEncounter))
+      : 0;
+
+  if (victories > 0) {
+    return bestEncore > 0
+      ? `已讨伐通关 ${victories} 次 · 终曲返场 +${bestEncore}`
+      : `已讨伐通关 ${victories} 次 · 最高 ${bestScore} 分`;
+  }
+  if (runsPlayed > 0 || bestScore > 0 || unlocked > 0) {
+    return `解锁至第 ${unlocked + 1} 乐章 · 最高 ${bestScore} 分`;
+  }
+  return null;
+}
+
 export function readHubSnapshot(
   validAppIds: ReadonlyArray<string>,
   storage: StorageReader | null = getBrowserStorage(),
@@ -420,6 +450,7 @@ export function readHubSnapshot(
     ['fangcun-realms', summarizeFangcunRealms(storage)],
     ['inch-of-shade', summarizeInchOfShade(storage)],
     ['ember-forge', summarizeEmberForge(storage)],
+    ['symphony-raid', summarizeSymphonyRaid(storage)],
   ];
 
   for (const [id, text] of summaries) {

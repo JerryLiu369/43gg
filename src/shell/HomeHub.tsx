@@ -709,6 +709,93 @@ const AppCoverGraphic: React.FC<{ app: WorkspaceAppEntry }> = ({ app }) => {
     );
   }
 
+  if (appId === 'symphony-raid') {
+    return (
+      <svg
+        viewBox="0 0 320 180"
+        className="w-full h-full group-hover:scale-[1.02] transition-transform duration-200 ease-out"
+        fill="none"
+        aria-hidden="true"
+      >
+        <PlateRegistrationMarks />
+        {/* Outer Gothic Sanctuary Plate */}
+        <rect
+          x="52"
+          y="20"
+          width="216"
+          height="140"
+          rx="8"
+          fill="#FAF8F4"
+          stroke="#CFC7B8"
+          strokeWidth="1.5"
+        />
+        {/* Northern 7-Pipe Sanctuary Organ Altar Silhouette */}
+        <g fill="#EFECE5" stroke="#1C1917" strokeWidth="1.25">
+          <rect x="131" y="34" width="6" height="28" rx="1.5" />
+          <rect x="140" y="29" width="6" height="33" rx="1.5" />
+          <rect x="149" y="25" width="6.5" height="37" rx="1.5" />
+          <rect x="158.5" y="21" width="7" height="41" rx="1.5" fill="#C2410C" stroke="#C2410C" />
+          <rect x="168.5" y="25" width="6.5" height="37" rx="1.5" />
+          <rect x="178" y="29" width="6" height="33" rx="1.5" />
+          <rect x="187" y="34" width="6" height="28" rx="1.5" />
+        </g>
+        {/* Perspective 3D Elliptical Cathedral Stage & 16s Horological Dial */}
+        <ellipse
+          cx="160"
+          cy="106"
+          rx="84"
+          ry="40"
+          fill="#FAF8F4"
+          stroke="#1C1917"
+          strokeWidth="1.65"
+        />
+        <ellipse
+          cx="160"
+          cy="106"
+          rx="66"
+          ry="30"
+          stroke="#CFC7B8"
+          strokeWidth="1.2"
+          strokeDasharray="5 3.5"
+        />
+        {/* Active 16s Symphonic Measure Arc */}
+        <path
+          d="M160 66A84 40 0 0 1 241 116"
+          stroke="#C2410C"
+          strokeWidth="2.6"
+          strokeLinecap="round"
+        />
+        {/* West & East Twin Resonance Seal Pillars */}
+        <ellipse cx="96" cy="106" rx="12" ry="6.5" fill="#FAF8F4" stroke="#0F766E" strokeWidth="1.6" />
+        <line x1="96" y1="80" x2="96" y2="106" stroke="#0F766E" strokeWidth="1.8" strokeDasharray="3 2.5" />
+        <circle cx="96" cy="78" r="3.2" fill="#0F766E" />
+
+        <ellipse cx="224" cy="106" rx="12" ry="6.5" fill="#FAF8F4" stroke="#C2410C" strokeWidth="1.6" />
+        <line x1="224" y1="80" x2="224" y2="106" stroke="#C2410C" strokeWidth="1.8" strokeDasharray="3 2.5" />
+        <circle cx="224" cy="78" r="3.2" fill="#C2410C" />
+
+        {/* Synchronization Beam & 4 Quartet Timeline Trajectories */}
+        <line x1="108" y1="106" x2="212" y2="106" stroke="#CFC7B8" strokeWidth="1.2" strokeDasharray="4 3" />
+        <path d="M116 134Q136 120 150 98" stroke="#0F766E" strokeWidth="1.8" strokeLinecap="round" />
+        <path d="M204 134Q184 120 170 98" stroke="#C2410C" strokeWidth="1.8" strokeLinecap="round" />
+        <path d="M144 140L156 104" stroke="#1C1917" strokeWidth="1.5" strokeDasharray="3 2.5" strokeLinecap="round" />
+        <path d="M176 140L164 104" stroke="#1C1917" strokeWidth="1.7" strokeLinecap="round" />
+
+        {/* Four Specialist Nodes on Southern Balcony Rim */}
+        <circle cx="116" cy="134" r="3.8" fill="#0F766E" />
+        <circle cx="144" cy="140" r="3.6" fill="#FAF8F4" stroke="#1C1917" strokeWidth="1.6" />
+        <circle cx="176" cy="140" r="4" fill="#1C1917" />
+        <circle cx="204" cy="134" r="3.8" fill="#C2410C" />
+
+        {/* Towering Central Boss Colossus Crest + Twin Halos */}
+        <circle cx="160" cy="88" r="16" stroke="#CFC7B8" strokeWidth="1.2" />
+        <polygon points="160,67 173,89 160,109 147,89" fill="#1C1917" />
+        <polygon points="160,75 167,89 160,101 153,89" fill="#C2410C" />
+        <circle cx="160" cy="89" r="2.8" fill="#FAF8F4" />
+      </svg>
+    );
+  }
+
   return <ProceduralCoverGraphic app={app} />;
 };
 
@@ -846,7 +933,7 @@ export const HomeHub: React.FC<HomeHubProps> = ({ apps, onLaunchApp }) => {
           >
             <span className="font-display text-[22px] leading-none tracking-tight">43</span>
             <span className="font-display text-[20px] leading-none text-[#C2410C]">gg</span>
-            <span className="ml-1 text-sm font-bold text-[#1C1917]">小游戏</span>
+            <span className="ml-1 text-sm font-bold text-[#1C1917]">大游戏</span>
           </button>
 
           <nav
@@ -896,7 +983,7 @@ export const HomeHub: React.FC<HomeHubProps> = ({ apps, onLaunchApp }) => {
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
             <div className="max-w-2xl">
               <h1 className="text-xl sm:text-[26px] font-bold tracking-tight text-[#1C1917] leading-snug [text-wrap:balance]">
-                免安装点开即玩的独立小游戏大厅
+                免安装点开即玩的独立大游戏大厅
               </h1>
               <p className="mt-1.5 text-xs sm:text-sm leading-relaxed text-[#57534E]">
                 桌面和手机都能玩，进度自动保存在本地浏览器。也欢迎
@@ -1057,7 +1144,7 @@ export const HomeHub: React.FC<HomeHubProps> = ({ apps, onLaunchApp }) => {
             className="py-16 px-6 bg-white border border-[#E4DFD5] rounded-xl text-center"
           >
             <p className="text-sm font-semibold text-[#1C1917]">
-              没有找到匹配当前筛选条件的小游戏
+              没有找到匹配当前筛选条件的游戏
             </p>
             <p className="mt-1 text-xs text-[#78716C]">
               可以尝试更换关键词，或切回全部分类查看所有已收录作品。
