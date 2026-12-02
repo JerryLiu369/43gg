@@ -419,6 +419,19 @@ function summarizeSymphonyRaid(storage: StorageReader): string | null {
   return null;
 }
 
+function summarizeCometFlail(storage: StorageReader): string | null {
+  const meta = safeParseJson<{ runs?: unknown; victories?: unknown; bestScore?: unknown; furthest?: unknown }>(
+    storage.getItem('43gg.comet_flail.meta.v1'),
+  );
+  if (!meta) return null;
+  const num = (v: unknown) => (typeof v === 'number' && Number.isFinite(v) ? Math.max(0, Math.floor(v)) : 0);
+  const victories = num(meta.victories);
+  if (victories > 0) return `追回明月 ${victories} 次 · 最高 ${num(meta.bestScore)} 分`;
+  const furthest = num(meta.furthest);
+  if (furthest > 0) return `最远抵达第 ${furthest} 阵 · 最高 ${num(meta.bestScore)} 分`;
+  return null;
+}
+
 export function readHubSnapshot(
   validAppIds: ReadonlyArray<string>,
   storage: StorageReader | null = getBrowserStorage(),
@@ -451,6 +464,7 @@ export function readHubSnapshot(
     ['inch-of-shade', summarizeInchOfShade(storage)],
     ['ember-forge', summarizeEmberForge(storage)],
     ['symphony-raid', summarizeSymphonyRaid(storage)],
+    ['comet-flail', summarizeCometFlail(storage)],
   ];
 
   for (const [id, text] of summaries) {

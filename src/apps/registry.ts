@@ -294,6 +294,24 @@ export const APP_REGISTRY: WorkspaceAppEntry[] = [
     sourceDir: 'src/apps/symphony-raid',
     addedAt: '2026-11-25',
   },
+  {
+    id: 'comet-flail',
+    title: '曳星',
+    subtitle: '天狗食月夜 · 链星抡击动作肉鸽',
+    description:
+      '用铁链抡起一颗坠星：蓄热、顺势掷出、凌空接回，把傩面群鬼撞得连环飞起，选星赋改写兵器，登台讨伐镇岳石狮与食月天狗。',
+    author: 'JerryLiu369',
+    model: 'Claude Sonnet 5.5（疑似 Sonnet 5.6）',
+    highlights: ['真实链锤手感', '抡掷接星连段', '两大首领追月'],
+    techLabel: '链星动作',
+    tags: ['动作肉鸽', '流星锤', '首领讨伐', '物理撞飞'],
+    category: 'action',
+    accent: 'amber',
+    kind: 'react-lazy',
+    loader: () => import('./comet-flail/CometFlailApp.tsx'),
+    sourceDir: 'src/apps/comet-flail',
+    addedAt: '2026-12-02',
+  },
 ];
 
 /**

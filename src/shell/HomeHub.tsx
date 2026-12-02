@@ -136,6 +136,34 @@ const ProceduralCoverGraphic: React.FC<{ app: WorkspaceAppEntry }> = ({ app }) =
 };
 
 const AppCoverGraphic: React.FC<{ app: WorkspaceAppEntry }> = ({ app }) => {
+  if (app.id === 'comet-flail') {
+    return (
+      <svg viewBox="0 0 320 180" className="w-full h-full group-hover:scale-[1.02] transition-transform duration-200 ease-out" fill="none" aria-hidden="true">
+        <PlateRegistrationMarks />
+        {/* The bitten moon */}
+        <circle cx="236" cy="52" r="27" fill="#FFFFFF" stroke="#CFC7B8" strokeWidth="1.5" />
+        <path d="M213 66a27 27 0 0 0 40 9l-7-5 1-7-9 1-3-8-8 4-5-6-5 6Z" fill="#1C1917" />
+        <ellipse cx="150" cy="132" rx="106" ry="26" stroke="#E4DFD5" strokeWidth="1.25" />
+        {/* Swing path and chain */}
+        <path d="M62 112C58 66 118 34 176 52" stroke="#C2410C" strokeWidth="1.2" strokeDasharray="3 5" />
+        <path d="M133 101Q96 124 68 108" stroke="#1C1917" strokeWidth="3" strokeDasharray="6 3.5" strokeLinecap="round" />
+        <path d="M70 96 52 78M60 105 38 96M58 116 38 118" stroke="#C2410C" strokeWidth="2" strokeLinecap="round" />
+        <path d="m64 95 11 4 4 11-9 9-12-3-3-12Z" fill="#C2410C" stroke="#1C1917" strokeWidth="1.5" strokeLinejoin="round" />
+        {/* The watcher */}
+        <path d="M148 78Q177 76 196 64Q186 82 199 88Q174 84 152 89Z" fill="#C2410C" />
+        <path d="M138 82h18l9 42-12-4-5 8-6-8-12 4Z" fill="#FFFFFF" stroke="#1C1917" strokeWidth="1.6" strokeLinejoin="round" />
+        <path d="M142 122 138 138M154 122 161 138M139 94 133 101" stroke="#1C1917" strokeWidth="3.2" strokeLinecap="round" />
+        <circle cx="147" cy="74" r="8" fill="#FAF8F4" stroke="#1C1917" strokeWidth="1.5" />
+        <path d="M124 72Q141 66 147 53Q153 66 170 72Q147 79 124 72Z" fill="#57534E" stroke="#1C1917" strokeWidth="1.4" strokeLinejoin="round" />
+        {/* A masked spirit knocked flying */}
+        <g transform="rotate(28 242 111)">
+          <path d="M231 101q11-8 22 0l-1 15-10 9-10-9Z" fill="#FFFFFF" stroke="#1C1917" strokeWidth="1.5" />
+          <path d="M232 101 224 90l12 7M252 101l8-11-12 7M235 107l5 3M249 107l-5 3M237 117h10" stroke="#1C1917" strokeWidth="1.5" strokeLinecap="round" />
+        </g>
+        <path d="M214 124 202 130M218 136 209 145" stroke="#78716C" strokeWidth="1.5" strokeLinecap="round" />
+      </svg>
+    );
+  }
   if (app.id === 'mistlight-voyage') {
     return (
       <svg viewBox="0 0 320 180" className="w-full h-full group-hover:scale-[1.02] transition-transform duration-200 ease-out" fill="none" aria-hidden="true">

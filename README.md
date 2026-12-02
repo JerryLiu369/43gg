@@ -22,6 +22,7 @@
 | 方寸山河 | 板块拼接 | 拼方寸地块连成城池、驿道、寺院与田野，派随从抢地盘，十一个规则模块可自由搭配（2–6 位真人与电脑同屏混战）。 | JerryLiu369 / Claude Opus 5.5 | [开始](https://jerryliu369.github.io/43gg/?app=fangcun-realms) |
 | 炽穹弹炉 | 物理肉鸽 | 物理弹射青铜符钉攒连击，半空鼓风磁冲主动控球，锻造八种弹丸与十二件圣物讨伐三幕玄铁饕餮。 | JerryLiu369 / Gemini 4 Neon | [开始](https://jerryliu369.github.io/43gg/?app=ember-forge) |
 | 回响圣咏 | 3D 时空团本 | 一人成军四重奏 3D 圣堂首领战：每轮 16 秒乐章将走位与特技录为星魂残影，集结圣卫、猎手、司祭、星导双印破甲、棱门裂变、逆命救赎讨伐三幕圣堂巨像。 | JerryLiu369 / Gemini 4 Carbon | [开始](https://jerryliu369.github.io/43gg/?app=symphony-raid) |
+| 曳星 | 动作肉鸽 | 天狗食月夜，用铁链抡起一颗坠星：蓄热、顺势掷出、凌空接回，撞飞傩面群鬼，讨伐镇岳石狮与食月天狗，附[夜巡手册](docs/comet-flail.md)。 | JerryLiu369 / Claude Sonnet 5.5（疑似 Sonnet 5.6） | [开始](https://jerryliu369.github.io/43gg/?app=comet-flail) |
 
 ## 本地运行
 
