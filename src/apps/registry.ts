@@ -54,7 +54,7 @@ export interface WorkspaceAppEntry {
   model: string;
   /**
    * Author-written selling points shown on the card footer (joined with " · "), e.g.
-   * `['四步实战指引', '三档难度', '触屏可玩']`. Keep it to 2–3 short items so it fits one line.
+   * `['单局 3 分钟', '物理连锁', '触屏可玩']`. Keep it to 2–3 short items so it fits one line.
    */
   highlights: string[];
   /** Stack badge shown on the card */
