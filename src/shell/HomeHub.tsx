@@ -136,6 +136,34 @@ const ProceduralCoverGraphic: React.FC<{ app: WorkspaceAppEntry }> = ({ app }) =
 };
 
 const AppCoverGraphic: React.FC<{ app: WorkspaceAppEntry }> = ({ app }) => {
+  if (app.id === 'ji-ji-feng') {
+    return (
+      <svg viewBox="0 0 320 180" className="w-full h-full group-hover:scale-[1.02] transition-transform duration-200 ease-out" fill="none" aria-hidden="true">
+        <PlateRegistrationMarks />
+        <rect x="62" y="24" width="196" height="132" rx="6" fill="#FAF8F4" stroke="#CFC7B8" strokeWidth="1.5" />
+        {/* 四条鼓谱道与判定线 */}
+        <g stroke="#EAE5DC" strokeWidth="1">
+          <path d="M118 34V118M146 34V118M174 34V118M202 34V118" />
+          <path d="M98 118H222" />
+        </g>
+        {/* 板眼线 */}
+        <path d="M98 76H222" stroke="#CFC7B8" strokeWidth="1.2" strokeDasharray="3 4" />
+        {/* 鼓点：一记杀气走钹道 */}
+        <circle cx="118" cy="52" r="7" fill="#FFFFFF" stroke="#1C1917" strokeWidth="1.6" />
+        <circle cx="146" cy="70" r="7" fill="#C2410C" stroke="#1C1917" strokeWidth="1.6" />
+        <circle cx="174" cy="46" r="7" fill="#FFFFFF" stroke="#1C1917" strokeWidth="1.6" />
+        <path d="M202 78l9 9-9 9-9-9Z" fill="#C2410C" stroke="#1C1917" strokeWidth="1.6" strokeLinejoin="round" />
+        <circle cx="146" cy="98" r="7" fill="#0F766E" stroke="#1C1917" strokeWidth="1.6" />
+        <rect x="170" y="84" width="8" height="30" rx="4" fill="#FFFFFF" stroke="#1C1917" strokeWidth="1.5" />
+        {/* 台口的四件家伙：板、鼓、锣、钹 */}
+        <path d="M110 126h6v18h-6zM120 126h6v18h-6z" fill="#FFFFFF" stroke="#1C1917" strokeWidth="1.4" strokeLinejoin="round" />
+        <ellipse cx="146" cy="135" rx="11" ry="7.5" fill="#C2410C" stroke="#1C1917" strokeWidth="1.5" />
+        <circle cx="174" cy="135" r="9" fill="#FFFFFF" stroke="#1C1917" strokeWidth="1.5" />
+        <circle cx="174" cy="135" r="3.4" stroke="#1C1917" strokeWidth="1.2" />
+        <path d="M194 131h16M194 139h16" stroke="#0F766E" strokeWidth="3.2" strokeLinecap="round" />
+      </svg>
+    );
+  }
   if (app.id === 'comet-flail') {
     return (
       <svg viewBox="0 0 320 180" className="w-full h-full group-hover:scale-[1.02] transition-transform duration-200 ease-out" fill="none" aria-hidden="true">

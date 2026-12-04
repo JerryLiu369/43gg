@@ -40,6 +40,7 @@ test('APP_REGISTRY keeps every published app id and each entry has valid metadat
     'ember-forge',
     'symphony-raid',
     'comet-flail',
+    'ji-ji-feng',
   ];
   for (const id of PUBLISHED_IDS) {
     const resolved = resolveAppId(id);
@@ -395,4 +396,24 @@ test('filterWorkspaceApps scales across arbitrary N future games, categories, an
   assert.equal(filterWorkspaceApps(extendedCatalog, 'strategy', '罗盘').length, countIn('strategy', '罗盘'));
   assert.ok(countIn('strategy', '罗盘') >= 1);
   assert.equal(filterWorkspaceApps(extendedCatalog, 'all', '不存在的游戏词条').length, 0);
+});
+
+test('hub reads 急急风 progress from its own save namespace and ignores an unplayed save', async () => {
+  const { readHubSnapshot } = await import('./hubProgress.ts');
+  const store = new Map<string, string>();
+  const mockStorage = {
+    getItem: (key: string) => store.get(key) ?? null,
+    setItem: (key: string, val: string) => void store.set(key, val),
+  };
+
+  assert.equal(readHubSnapshot(VALID_IDS, mockStorage).progressByAppId['ji-ji-feng'], undefined);
+
+  store.set('43gg.ji_ji_feng.meta.v1', JSON.stringify({ runs: 2, victories: 0, bestScore: 1840, furthest: 2 }));
+  assert.match(readHubSnapshot(VALID_IDS, mockStorage).progressByAppId['ji-ji-feng'], /最远唱到第 2 折 · 最高 1840 分/);
+
+  store.set('43gg.ji_ji_feng.meta.v1', JSON.stringify({ runs: 5, victories: 2, bestScore: 4120, furthest: 3 }));
+  assert.match(readHubSnapshot(VALID_IDS, mockStorage).progressByAppId['ji-ji-feng'], /已唱完三折 2 次 · 最高 4120 分/);
+
+  store.set('43gg.ji_ji_feng.meta.v1', '{broken');
+  assert.equal(readHubSnapshot(VALID_IDS, mockStorage).progressByAppId['ji-ji-feng'], undefined);
 });

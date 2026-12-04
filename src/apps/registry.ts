@@ -11,6 +11,7 @@ export type AppCategory =
   | 'racing'
   | 'puzzle'
   | 'roguelike'
+  | 'rhythm'
   | 'simulation'
   | 'arcade';
 
@@ -21,6 +22,7 @@ export const APP_CATEGORY_ORDER: ReadonlyArray<AppCategory> = [
   'racing',
   'puzzle',
   'roguelike',
+  'rhythm',
   'simulation',
   'arcade',
 ];
@@ -32,6 +34,7 @@ export const APP_CATEGORY_LABELS: Record<AppCategory, string> = {
   racing: '竞速',
   puzzle: '解谜',
   roguelike: '肉鸽',
+  rhythm: '节奏',
   simulation: '模拟',
   arcade: '街机',
 };
@@ -311,6 +314,24 @@ export const APP_REGISTRY: WorkspaceAppEntry[] = [
     loader: () => import('./comet-flail/CometFlailApp.tsx'),
     sourceDir: 'src/apps/comet-flail',
     addedAt: '2026-12-02',
+  },
+  {
+    id: 'ji-ji-feng',
+    title: '急急风',
+    subtitle: '戏曲锣鼓 · 四件家伙的节奏对决',
+    description:
+      '你是戏班鼓师：按板眼敲板、鼓、锣、钹，台上武生替你出枪；架住杀气、打空架势、叫好开急急风，连唱三折讨伐巡山夜叉、青鳞蟒与金翅鹏王。',
+    author: 'JerryLiu369',
+    model: 'MiniMax-M4',
+    highlights: ['四步实战带教', '三档板式难度', '触屏四键敲击'],
+    techLabel: '节奏动作',
+    tags: ['戏曲锣鼓', '节奏对决', '首领讨伐', '连击'],
+    category: 'rhythm',
+    accent: 'rose',
+    kind: 'react-lazy',
+    loader: () => import('./ji-ji-feng/JiJiFengApp.tsx'),
+    sourceDir: 'src/apps/ji-ji-feng',
+    addedAt: '2026-12-04',
   },
 ];
 
