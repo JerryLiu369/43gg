@@ -136,6 +136,44 @@ const ProceduralCoverGraphic: React.FC<{ app: WorkspaceAppEntry }> = ({ app }) =
 };
 
 const AppCoverGraphic: React.FC<{ app: WorkspaceAppEntry }> = ({ app }) => {
+  if (app.id === 'ding-dong-tower') {
+    return (
+      <svg viewBox="0 0 320 180" className="w-full h-full group-hover:scale-[1.02] transition-transform duration-200 ease-out" fill="none" aria-hidden="true">
+        <PlateRegistrationMarks />
+        {/* 大厦剖面 */}
+        <rect x="88" y="18" width="144" height="144" rx="6" fill="#FAF8F4" stroke="#CFC7B8" strokeWidth="1.5" />
+        {/* 楼层线 */}
+        <g stroke="#EAE5DC" strokeWidth="1">
+          <path d="M136 36H226M136 60H226M136 84H226M136 108H226M136 132H226" />
+        </g>
+        {/* 两条电梯井 */}
+        <rect x="96" y="36" width="40" height="120" fill="#FFFFFF" stroke="#CFC7B8" strokeWidth="1.2" />
+        <path d="M116 36V156" stroke="#CFC7B8" strokeWidth="1.2" />
+        {/* 钢缆 */}
+        <path d="M106 36V86M126 36V134" stroke="#78716C" strokeWidth="1.2" strokeDasharray="3 3" />
+        {/* 一号梯：正被拖去接人 */}
+        <rect x="99" y="86" width="14" height="19" rx="3" fill="#C2410C" stroke="#1C1917" strokeWidth="1.5" />
+        <path d="M104 94h4M104 98h4" stroke="#FFF7EA" strokeWidth="1.4" strokeLinecap="round" />
+        {/* 二号梯：满载停在楼下 */}
+        <rect x="119" y="134" width="14" height="19" rx="3" fill="#FFFFFF" stroke="#1C1917" strokeWidth="1.5" />
+        <circle cx="123.5" cy="146" r="2" fill="#1C1917" />
+        <circle cx="128.5" cy="146" r="2" fill="#1C1917" />
+        {/* 三楼等梯的客人与耐心圈 */}
+        <path d="M164 104V93" stroke="#1C1917" strokeWidth="3" strokeLinecap="round" />
+        <circle cx="164" cy="87" r="5" fill="#FAF8F4" stroke="#1C1917" strokeWidth="1.5" />
+        <path d="M164 78a9 9 0 1 1-8.6 6.4" stroke="#0F766E" strokeWidth="1.8" strokeLinecap="round" />
+        {/* 目的地气泡 */}
+        <rect x="176" y="80" width="16" height="14" rx="4" fill="#FFFFFF" stroke="#1C1917" strokeWidth="1.4" />
+        <path d="M181 89l3-5 3 5Z" fill="#C2410C" />
+        {/* 一楼排队的两位 */}
+        <path d="M186 152V142M198 152V142" stroke="#1C1917" strokeWidth="3" strokeLinecap="round" />
+        <circle cx="186" cy="136" r="4.5" fill="#FAF8F4" stroke="#1C1917" strokeWidth="1.5" />
+        <circle cx="198" cy="136" r="4.5" fill="#FAF8F4" stroke="#1C1917" strokeWidth="1.5" />
+        {/* 楼顶招牌 */}
+        <rect x="150" y="22" width="66" height="12" rx="3" fill="#C2410C" stroke="#1C1917" strokeWidth="1.3" />
+      </svg>
+    );
+  }
   if (app.id === 'ji-ji-feng') {
     return (
       <svg viewBox="0 0 320 180" className="w-full h-full group-hover:scale-[1.02] transition-transform duration-200 ease-out" fill="none" aria-hidden="true">

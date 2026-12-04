@@ -445,6 +445,30 @@ function summarizeJiJiFeng(storage: StorageReader): string | null {
   return null;
 }
 
+function summarizeDingDongTower(storage: StorageReader): string | null {
+  const run = safeParseJson<{ day?: unknown; tips?: unknown }>(
+    storage.getItem('43gg.ding_dong_tower.run.v1'),
+  );
+  if (run && typeof run.day === 'number' && run.day >= 1) {
+    const tips = typeof run.tips === 'number' ? Math.floor(run.tips) : 0;
+    return `第 ${Math.floor(run.day)} 天营业中 · 小费 ${tips}`;
+  }
+
+  const meta = safeParseJson<{
+    runs?: unknown;
+    victories?: unknown;
+    bestTips?: unknown;
+    bestDay?: unknown;
+  }>(storage.getItem('43gg.ding_dong_tower.meta.v1'));
+  if (!meta) return null;
+  const num = (v: unknown) => (typeof v === 'number' && Number.isFinite(v) ? Math.max(0, Math.floor(v)) : 0);
+  const victories = num(meta.victories);
+  if (victories > 0) return `已撑过整周 ${victories} 次 · 最高小费 ${num(meta.bestTips)}`;
+  const bestDay = num(meta.bestDay);
+  if (bestDay > 0) return `最远营业到第 ${bestDay} 天 · 最高小费 ${num(meta.bestTips)}`;
+  return null;
+}
+
 export function readHubSnapshot(
   validAppIds: ReadonlyArray<string>,
   storage: StorageReader | null = getBrowserStorage(),
@@ -479,6 +503,7 @@ export function readHubSnapshot(
     ['symphony-raid', summarizeSymphonyRaid(storage)],
     ['comet-flail', summarizeCometFlail(storage)],
     ['ji-ji-feng', summarizeJiJiFeng(storage)],
+    ['ding-dong-tower', summarizeDingDongTower(storage)],
   ];
 
   for (const [id, text] of summaries) {
