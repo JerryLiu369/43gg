@@ -1,11 +1,11 @@
 /**
  * Hub display order, decoupled from APP_REGISTRY order.
  *
- * - `shuffle` (default): a per-visitor order that is re-rolled once per local day. Stable within the
- *   day so cards don't jump around when the player returns from a game, but no game keeps the top
- *   slot forever. Each app's position comes from hash(seed, day, id), so adding a new game never
- *   reshuffles the relative order of the others on the same day.
- * - `newest`: by `addedAt` descending; ties broken by later registry position first.
+ * - `newest` (default): by `addedAt` descending; ties broken by later registry position first.
+ * - `shuffle`: a per-visitor order that is re-rolled once per local day. Stable within the
+ *   day so cards don't jump around when the player returns from a game. Each app's position comes
+ *   from hash(seed, day, id), so adding a new game never reshuffles the relative order of the
+ *   others on the same day.
  */
 
 import type { StorageReader, StorageWriter } from './hubProgress.ts';
@@ -74,9 +74,9 @@ export function orderCatalog<T extends OrderableApp>(
 
 export function readSortMode(storage: StorageReader | null): CatalogSortMode {
   try {
-    return storage?.getItem(CATALOG_SORT_STORAGE_KEY) === 'newest' ? 'newest' : 'shuffle';
+    return storage?.getItem(CATALOG_SORT_STORAGE_KEY) === 'shuffle' ? 'shuffle' : 'newest';
   } catch {
-    return 'shuffle';
+    return 'newest';
   }
 }
 

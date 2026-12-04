@@ -40,8 +40,8 @@ function loadInitialViewMode(): CatalogViewMode {
 }
 
 const SORT_MODE_OPTIONS: ReadonlyArray<{ id: CatalogSortMode; label: string; hint: string }> = [
-  { id: 'shuffle', label: '随机', hint: '每天为你重新随机排列一次' },
   { id: 'newest', label: '最新', hint: '按上架时间从新到旧排列' },
+  { id: 'shuffle', label: '随机', hint: '每天为你重新随机排列一次' },
 ];
 
 function getBrowserStorage(): Storage | null {

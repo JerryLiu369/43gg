@@ -103,11 +103,11 @@ test('newestFirst sorts by addedAt descending and later registry entries first o
 
 test('sort mode and shuffle seed persist per browser and survive broken storage', () => {
   const storage = memoryStorage();
-  assert.equal(readSortMode(storage), 'shuffle');
-  writeSortMode('newest', storage);
   assert.equal(readSortMode(storage), 'newest');
-  storage.store.set('43gg.hub.sort.v1', 'garbage');
+  writeSortMode('shuffle', storage);
   assert.equal(readSortMode(storage), 'shuffle');
+  storage.store.set('43gg.hub.sort.v1', 'garbage');
+  assert.equal(readSortMode(storage), 'newest');
 
   const seed = readOrCreateShuffleSeed(storage);
   assert.match(seed, /^[a-z0-9]{4,32}$/);
@@ -125,8 +125,8 @@ test('sort mode and shuffle seed persist per browser and survive broken storage'
       throw new Error('blocked');
     },
   };
-  assert.equal(readSortMode(throwing), 'shuffle');
-  assert.doesNotThrow(() => writeSortMode('newest', throwing));
+  assert.equal(readSortMode(throwing), 'newest');
+  assert.doesNotThrow(() => writeSortMode('shuffle', throwing));
   assert.match(readOrCreateShuffleSeed(throwing), /^[a-z0-9]{4,32}$/);
   assert.match(readOrCreateShuffleSeed(null), /^[a-z0-9]{4,32}$/);
 });

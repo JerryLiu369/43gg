@@ -340,7 +340,7 @@ export const APP_REGISTRY: WorkspaceAppEntry[] = [
     description:
       '拖电梯、点楼层，把一栋楼里四种脾气各异的客人送到门口：外卖员最急、老板要独享一梯、搬家工占两个名额。每天收工挑一项升级，撑过第七天算通关，之后是无尽营业。',
     author: 'JerryLiu369',
-    model: 'Qoder',
+    model: 'MiniMax-M4',
     highlights: ['四步实战带教', '三档营业难度', '拖拽 / 点楼层双操作'],
     techLabel: '调度肉鸽',
     tags: ['电梯调度', '时间管理', '肉鸽升级', '连击小费'],
