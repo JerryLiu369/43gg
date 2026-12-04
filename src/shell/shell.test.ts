@@ -41,6 +41,7 @@ test('APP_REGISTRY keeps every published app id and each entry has valid metadat
     'symphony-raid',
     'comet-flail',
     'ji-ji-feng',
+    'ding-dong-tower',
   ];
   for (const id of PUBLISHED_IDS) {
     const resolved = resolveAppId(id);
@@ -416,4 +417,29 @@ test('hub reads 急急风 progress from its own save namespace and ignores an un
 
   store.set('43gg.ji_ji_feng.meta.v1', '{broken');
   assert.equal(readHubSnapshot(VALID_IDS, mockStorage).progressByAppId['ji-ji-feng'], undefined);
+});
+
+test('hub reads 叮咚大厦 progress from its own save namespace and ignores an unplayed save', async () => {
+  const { readHubSnapshot } = await import('./hubProgress.ts');
+  const store = new Map<string, string>();
+  const mockStorage = {
+    getItem: (key: string) => store.get(key) ?? null,
+    setItem: (key: string, val: string) => void store.set(key, val),
+  };
+
+  assert.equal(readHubSnapshot(VALID_IDS, mockStorage).progressByAppId['ding-dong-tower'], undefined);
+
+  store.set('43gg.ding_dong_tower.meta.v1', JSON.stringify({ runs: 3, victories: 0, bestTips: 620, bestDay: 5 }));
+  assert.match(readHubSnapshot(VALID_IDS, mockStorage).progressByAppId['ding-dong-tower'], /最远营业到第 5 天 · 最高小费 620/);
+
+  store.set('43gg.ding_dong_tower.meta.v1', JSON.stringify({ runs: 6, victories: 2, bestTips: 1480, bestDay: 9 }));
+  assert.match(readHubSnapshot(VALID_IDS, mockStorage).progressByAppId['ding-dong-tower'], /已撑过整周 2 次 · 最高小费 1480/);
+
+  // 未结算的存档优先显示「营业中」
+  store.set('43gg.ding_dong_tower.run.v1', JSON.stringify({ day: 4, tips: 310 }));
+  assert.match(readHubSnapshot(VALID_IDS, mockStorage).progressByAppId['ding-dong-tower'], /第 4 天营业中 · 小费 310/);
+
+  store.delete('43gg.ding_dong_tower.run.v1');
+  store.set('43gg.ding_dong_tower.meta.v1', '{broken');
+  assert.equal(readHubSnapshot(VALID_IDS, mockStorage).progressByAppId['ding-dong-tower'], undefined);
 });
