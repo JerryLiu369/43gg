@@ -136,6 +136,50 @@ const ProceduralCoverGraphic: React.FC<{ app: WorkspaceAppEntry }> = ({ app }) =
 };
 
 const AppCoverGraphic: React.FC<{ app: WorkspaceAppEntry }> = ({ app }) => {
+  if (app.id === 'core-vac') {
+    return (
+      <svg viewBox="0 0 320 180" className="w-full h-full group-hover:scale-[1.02] transition-transform duration-200 ease-out" fill="none" aria-hidden="true">
+        <PlateRegistrationMarks />
+        {/* 矿井剖面 */}
+        <rect x="52" y="22" width="216" height="136" rx="6" fill="#FAF8F4" stroke="#CFC7B8" strokeWidth="1.5" />
+        {/* 像素岩层 */}
+        <path d="M53 123h31v-8h16v8h32v8h72v-8h16v-16h16v-8h32v51a4 4 0 0 1-4 4H57a4 4 0 0 1-4-4Z" fill="#E4DFD5" />
+        <path d="M60 140h8v8h-8zM92 132h8v8h-8zM124 148h8v8h-8zM164 140h8v8h-8zM236 108h8v8h-8zM252 132h8v8h-8zM220 140h8v8h-8z" fill="#CFC7B8" />
+        {/* 积水坑 */}
+        <path d="M132 131h8v-8h8v8h8v-8h8v8h8v-8h8v8h24v9h-72Z" fill="#0F766E" />
+        {/* 清洁工：安全帽、身子、背包罐 */}
+        <rect x="68" y="82" width="12" height="26" rx="2" fill="#FFFFFF" stroke="#1C1917" strokeWidth="1.5" />
+        <rect x="70" y="94" width="8" height="12" fill="#0F766E" />
+        <rect x="80" y="86" width="18" height="22" rx="2" fill="#FFFFFF" stroke="#1C1917" strokeWidth="1.5" />
+        <rect x="82" y="72" width="16" height="14" rx="2" fill="#FAF8F4" stroke="#1C1917" strokeWidth="1.5" />
+        <path d="M80 74v-4a4 4 0 0 1 4-4h12a4 4 0 0 1 4 4v4Z" fill="#C2410C" stroke="#1C1917" strokeWidth="1.5" strokeLinejoin="round" />
+        <path d="M92 78h4" stroke="#1C1917" strokeWidth="2.5" strokeLinecap="round" />
+        <path d="M82 108v10M95 108v10" stroke="#1C1917" strokeWidth="3" strokeLinecap="round" />
+        {/* 吸喷嘴 */}
+        <path d="M92 94h22v-3h8v12h-8v-3H92Z" fill="#1C1917" />
+        {/* 喷出的像素颗粒 */}
+        <g fill="#0F766E">
+          <path d="M127 91h6v6h-6zM137 84h6v6h-6zM139 96h5v5h-5zM149 79h6v6h-6zM152 90h6v6h-6zM162 78h5v5h-5zM167 86h6v6h-6zM177 80h6v6h-6zM181 93h5v5h-5z" />
+        </g>
+        {/* 蒸汽 */}
+        <path d="M184 66h7v7h-7zM198 52h6v6h-6zM188 42h5v5h-5z" fill="#FFFFFF" stroke="#78716C" strokeWidth="1.2" />
+        {/* 火苗怪 */}
+        <path d="M192 99v-16h6v-8h6v-8h6v8h6v8h6v-6h6v22a6 6 0 0 1-6 6h-24a6 6 0 0 1-6-6Z" fill="#C2410C" stroke="#1C1917" strokeWidth="1.5" strokeLinejoin="round" />
+        <path d="M200 88h5v6h-5zM213 88h5v6h-5z" fill="#1C1917" />
+        {/* 金矿粒 */}
+        <path d="M108 140h8v8h-8zM116 148h8v7h-8z" fill="#C2410C" />
+        {/* 背包储罐指示 */}
+        <g stroke="#1C1917" strokeWidth="1.4">
+          <rect x="62" y="32" width="14" height="22" rx="3" fill="#FFFFFF" />
+          <rect x="80" y="32" width="14" height="22" rx="3" fill="#FFFFFF" />
+          <rect x="98" y="32" width="14" height="22" rx="3" fill="#FFFFFF" />
+        </g>
+        <path d="M64 40h10v12H64Z" fill="#0F766E" />
+        <path d="M82 46h10v6H82Z" fill="#1C1917" />
+        <path d="M100 36h10v16h-10Z" fill="#CFC7B8" />
+      </svg>
+    );
+  }
   if (app.id === 'ding-dong-tower') {
     return (
       <svg viewBox="0 0 320 180" className="w-full h-full group-hover:scale-[1.02] transition-transform duration-200 ease-out" fill="none" aria-hidden="true">

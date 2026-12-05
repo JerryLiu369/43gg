@@ -351,6 +351,24 @@ export const APP_REGISTRY: WorkspaceAppEntry[] = [
     sourceDir: 'src/apps/ding-dong-tower',
     addedAt: '2026-12-04',
   },
+  {
+    id: 'core-vac',
+    title: '地心吸尘员',
+    subtitle: '像素物质沙盒 · 吸什么，就能喷什么',
+    description:
+      '整个地下都是活的沙、水、油、酸和熔岩。背着一台吸喷两用背包下六层矿井：挖开泥墙引洪水、浇灭熔岩铺路、喷一滩油再打个火星，或者把酸蟾的口水吸回去还给它。层间在自动售货机升级背包，最深处那位什么都吃。',
+    author: 'JerryLiu369',
+    model: 'Claude Sonnet 5.5（疑似 Sonnet 5.6）',
+    highlights: ['每个像素都在实时模拟', '吸喷两用的元素连锁', '六层肉鸽与反应图鉴'],
+    techLabel: '落沙肉鸽',
+    tags: ['落沙模拟', '动作肉鸽', '元素反应', '像素'],
+    category: 'roguelike',
+    accent: 'emerald',
+    kind: 'react-lazy',
+    loader: () => import('./core-vac/index.tsx'),
+    sourceDir: 'src/apps/core-vac',
+    addedAt: '2026-12-05',
+  },
 ];
 
 /**

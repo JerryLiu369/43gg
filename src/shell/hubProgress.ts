@@ -469,6 +469,26 @@ function summarizeDingDongTower(storage: StorageReader): string | null {
   return null;
 }
 
+function summarizeCoreVac(storage: StorageReader): string | null {
+  const saved = safeParseJson<{ run?: { floor?: unknown } | null; shop?: unknown }>(
+    storage.getItem('43gg.core_vac.run.v1'),
+  );
+  const floor = saved?.run?.floor;
+  if (typeof floor === 'number' && Number.isInteger(floor) && floor >= 0) {
+    return saved?.shop ? `第 ${floor} 层清完 · 停在售货机前` : `第 ${floor + 1} 层清扫中`;
+  }
+
+  const meta = safeParseJson<{ wins?: unknown; bestFloor?: unknown; discoveries?: unknown }>(
+    storage.getItem('43gg.core_vac.meta.v1'),
+  );
+  if (!meta) return null;
+  const num = (v: unknown) => (typeof v === 'number' && Number.isFinite(v) ? Math.max(0, Math.floor(v)) : 0);
+  const found = Array.isArray(meta.discoveries) ? meta.discoveries.length : 0;
+  if (num(meta.wins) > 0) return `已通关 ${num(meta.wins)} 次 · 图鉴 ${found} 项`;
+  if (num(meta.bestFloor) > 0) return `最深到第 ${num(meta.bestFloor)} 层 · 图鉴 ${found} 项`;
+  return null;
+}
+
 export function readHubSnapshot(
   validAppIds: ReadonlyArray<string>,
   storage: StorageReader | null = getBrowserStorage(),
@@ -504,6 +524,7 @@ export function readHubSnapshot(
     ['comet-flail', summarizeCometFlail(storage)],
     ['ji-ji-feng', summarizeJiJiFeng(storage)],
     ['ding-dong-tower', summarizeDingDongTower(storage)],
+    ['core-vac', summarizeCoreVac(storage)],
   ];
 
   for (const [id, text] of summaries) {
