@@ -42,6 +42,7 @@ test('APP_REGISTRY keeps every published app id and each entry has valid metadat
     'comet-flail',
     'ji-ji-feng',
     'ding-dong-tower',
+    'core-vac',
   ];
   for (const id of PUBLISHED_IDS) {
     const resolved = resolveAppId(id);
@@ -442,4 +443,35 @@ test('hub reads 叮咚大厦 progress from its own save namespace and ignores an
   store.delete('43gg.ding_dong_tower.run.v1');
   store.set('43gg.ding_dong_tower.meta.v1', '{broken');
   assert.equal(readHubSnapshot(VALID_IDS, mockStorage).progressByAppId['ding-dong-tower'], undefined);
+});
+
+test('hub reads 地心吸尘员 progress from its own save namespace and ignores an unplayed save', async () => {
+  const { readHubSnapshot } = await import('./hubProgress.ts');
+  const store = new Map<string, string>();
+  const mockStorage = {
+    getItem: (key: string) => store.get(key) ?? null,
+    setItem: (key: string, val: string) => void store.set(key, val),
+  };
+  const read = () => readHubSnapshot(VALID_IDS, mockStorage).progressByAppId['core-vac'];
+
+  assert.equal(read(), undefined);
+
+  store.set('43gg.core_vac.meta.v1', JSON.stringify({ wins: 0, bestFloor: 0, discoveries: [] }));
+  assert.equal(read(), undefined);
+
+  store.set('43gg.core_vac.meta.v1', JSON.stringify({ wins: 0, bestFloor: 4, discoveries: ['quench', 'boom'] }));
+  assert.match(read()!, /最深到第 4 层 · 图鉴 2 项/);
+
+  store.set('43gg.core_vac.meta.v1', JSON.stringify({ wins: 3, bestFloor: 6, discoveries: ['quench'] }));
+  assert.match(read()!, /已通关 3 次 · 图鉴 1 项/);
+
+  store.set('43gg.core_vac.run.v1', JSON.stringify({ run: { floor: 2 }, shop: null }));
+  assert.match(read()!, /第 3 层清扫中/);
+
+  store.set('43gg.core_vac.run.v1', JSON.stringify({ run: { floor: 2 }, shop: { offers: [] } }));
+  assert.match(read()!, /第 2 层清完 · 停在售货机前/);
+
+  store.delete('43gg.core_vac.run.v1');
+  store.set('43gg.core_vac.meta.v1', '{broken');
+  assert.equal(read(), undefined);
 });

@@ -25,6 +25,7 @@
 | 急急风 | 节奏动作 | 戏班鼓师按板眼敲板、鼓、锣、钹，台上武生替你出枪；架杀气、破架势、叫好开急急风，连唱三折讨伐巡山夜叉、青鳞蟒与金翅鹏王，附[锣鼓经手册](docs/ji-ji-feng.md)。 | JerryLiu369 / MiniMax-M4 | [开始](https://jerryliu369.github.io/43gg/?app=ji-ji-feng) |
 | 曳星 | 动作肉鸽 | 天狗食月夜，用铁链抡起一颗坠星：蓄热、顺势掷出、凌空接回，撞飞傩面群鬼，讨伐镇岳石狮与食月天狗，附[夜巡手册](docs/comet-flail.md)。 | JerryLiu369 / Claude Sonnet 5.5（疑似 Sonnet 5.6） | [开始](https://jerryliu369.github.io/43gg/?app=comet-flail) |
 | 叮咚大厦 | 调度肉鸽 | 一栋楼、几部电梯、七天营业：拖电梯或点楼层，把外卖员、老板、搬家工和上班族送到门口，每天收工挑一项升级，撑过第七天算通关，附[调度手册](docs/ding-dong-tower.md)。 | JerryLiu369 / MiniMax-M4 | [开始](https://jerryliu369.github.io/43gg/?app=ding-dong-tower) |
+| 地心吸尘员 | 像素沙盒肉鸽 | 整个地下的沙、水、油、酸与熔岩都在逐像素实时模拟：一台吸喷两用背包既是铲子也是武器，下六层矿井清虫攒指标、在自动售货机升级背包，最后把什么都吃的地心大胃王撑坏，附[员工手册](docs/core-vac.md)。 | JerryLiu369 / Claude Sonnet 5.5（疑似 Sonnet 5.6） | [开始](https://jerryliu369.github.io/43gg/?app=core-vac) |
 
 ## 本地运行
 
