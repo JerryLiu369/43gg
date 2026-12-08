@@ -376,7 +376,7 @@ export const APP_REGISTRY: WorkspaceAppEntry[] = [
     description:
       '你没有枪，只有退件权。按住把整片来件吸成轨道，松手化作追踪纸飞机原路轰回；管理过热、闪避扫描线、挑选员工福利，穿过六段派送路线，把三位机械首领和最终解释权一起退回去。',
     author: 'JerryLiu369',
-    model: 'Qoder',
+    model: 'Sonus in Qoder',
     highlights: ['吸弹成环，松手退件', '三首领与八种协议升级', '原创程序美术与合成音效'],
     techLabel: '反向弹幕',
     tags: ['反向弹幕', '动作肉鸽', '弹幕吸收', '机械首领', '触屏'],
