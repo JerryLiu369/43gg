@@ -44,6 +44,7 @@ test('APP_REGISTRY keeps every published app id and each entry has valid metadat
     'ding-dong-tower',
     'core-vac',
     'return-protocol',
+    'boba-soda',
   ];
   for (const id of PUBLISHED_IDS) {
     const resolved = resolveAppId(id);
@@ -475,4 +476,14 @@ test('hub reads 地心吸尘员 progress from its own save namespace and ignores
   store.delete('43gg.core_vac.run.v1');
   store.set('43gg.core_vac.meta.v1', '{broken');
   assert.equal(read(), undefined);
+});
+
+test('啵啵汽水厂的大厅摘要仅统计已完成的订单', async () => {
+  const { readHubSnapshot } = await import('./hubProgress.ts');
+  const read = (medals: unknown) => readHubSnapshot(VALID_IDS, {
+    getItem: key => key === '43gg.boba_soda.shop.v1' ? JSON.stringify({ medals }) : null,
+  }).progressByAppId['boba-soda'];
+  assert.equal(read([3, 2, ...Array(10).fill(0)]), '已完成 2 单 · 5 星');
+  assert.equal(read(Array(12).fill(0)), undefined);
+  assert.equal(read('损坏'), undefined);
 });

@@ -387,6 +387,23 @@ export const APP_REGISTRY: WorkspaceAppEntry[] = [
     sourceDir: 'src/apps/return-protocol',
     addedAt: '2026-12-08',
   },
+  {
+    id: 'boba-soda',
+    title: '啵啵汽水厂',
+    subtitle: '拖线收泡 · 海边汽水小铺',
+    description: '绕圈收走整盘同色泡泡，攒满气压在落点喷出十字水柱，击碎冰块，让瓶盖一路浮到水面。',
+    author: 'JerryLiu369',
+    model: 'GPT-6.3-Astra',
+    highlights: ['闭环清色', '落点喷泉', '十二关与每日特调'],
+    techLabel: '连线消除',
+    tags: ['消除', '连线', '解谜', '汽水', '触屏'],
+    category: 'puzzle',
+    accent: 'cyan',
+    kind: 'react-lazy',
+    loader: () => import('./boba-soda'),
+    sourceDir: 'src/apps/boba-soda',
+    addedAt: '2026-12-12',
+  },
 ];
 
 /**

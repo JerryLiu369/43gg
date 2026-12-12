@@ -27,6 +27,7 @@
 | 叮咚大厦 | 调度肉鸽 | 一栋楼、几部电梯、七天营业：拖电梯或点楼层，把外卖员、老板、搬家工和上班族送到门口，每天收工挑一项升级，撑过第七天算通关，附[调度手册](docs/ding-dong-tower.md)。 | JerryLiu369 / MiniMax-M4 | [开始](https://jerryliu369.github.io/43gg/?app=ding-dong-tower) |
 | 地心吸尘员 | 像素沙盒肉鸽 | 整个地下的沙、水、油、酸与熔岩都在逐像素实时模拟：一台吸喷两用背包既是铲子也是武器，下六层矿井清虫攒指标、在自动售货机升级背包，最后把什么都吃的地心大胃王撑坏，附[员工手册](docs/core-vac.md)。 | JerryLiu369 / Claude Sonnet 5.5（疑似 Sonnet 5.6） | [开始](https://jerryliu369.github.io/43gg/?app=core-vac) |
 | 退件协议 | 反向弹幕肉鸽 | 你没有枪，只有退件权：吸住敌人的弹幕绕身成环，松手化作追踪纸飞机原路退回；管理过热、躲开扫描线，从八种员工福利中构筑，连退六封、讨伐三位机械首领。 | JerryLiu369 / Sonus in Qoder | [开始](https://jerryliu369.github.io/43gg/?app=return-protocol) |
+| 啵啵汽水厂 | 连线消除 | 拖线收取同色泡泡，闭环清色，攒气压让落点喷出十字水柱。十二关里破冰、浮瓶盖，也能挑战每日特调。 | JerryLiu369 / GPT-6.3-Astra | [开始](https://jerryliu369.github.io/43gg/?app=boba-soda) |
 
 ## 本地运行
 

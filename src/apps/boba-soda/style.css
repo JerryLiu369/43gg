@@ -1,0 +1,335 @@
+.bs-game {
+  --blue: #154474;
+  --foam: #fffceb;
+  --side: clamp(265px, min(35dvh, 31vw), 340px);
+  --tray: min(72dvh, 58vw, 710px);
+  --gap: clamp(20px, 3.6vw, 70px);
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  position: relative;
+  isolation: isolate;
+  overflow: auto;
+  color: var(--blue);
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  font-family: "Noto Sans CJK SC", "Noto Sans SC", system-ui, sans-serif;
+  font-weight: 900;
+  line-height: 1.25;
+  background: #52dfff;
+}
+.bs-game button {
+  touch-action: manipulation;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  font-weight: inherit;
+  transition: transform .14s, filter .14s;
+}
+.bs-game button:disabled { cursor: default; filter: saturate(.4); opacity: .74 }
+@media (hover:hover) {
+  .bs-game button:enabled:hover { transform: translateY(-3px); filter: brightness(1.05) }
+}
+.bs-game button:enabled:active { transform: translateY(3px) scale(.97) }
+.bs-game button:focus-visible { outline: 4px solid #fa4681; outline-offset: 3px }
+.bs-defs, .bs-beach, .bs-counter, .bs-awning, .bs-beach i { position: absolute; pointer-events: none }
+.bs-beach {
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background: linear-gradient(#37c6ff, #92f5ff 44%, #ecfff3 67%);
+}
+.bs-beach i {
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 2px solid #ffffffaa;
+  box-shadow: inset 0 -3px 3px #ffeacabb;
+  background: radial-gradient(circle at 26% 27%, white 0 8%, transparent 11%);
+  animation: bs-drift 6s ease-in-out infinite alternate;
+}
+.bs-counter {
+  inset: 89% 0 0;
+  background: repeating-linear-gradient(174deg, transparent 0 60px,#df85494d 60px 63px),linear-gradient(#ffdd92, #ffbb79);
+  border-top: 6px solid #fff7c4;
+  box-shadow: 0 -3px #edac70;
+}
+.bs-awning {
+  --w: clamp(52px, 7vw, 140px);
+  inset: 0 0 auto;
+  height: 8dvh;
+  background: linear-gradient(#ffffff40, transparent 46%, #d350301e 47%,transparent 55%),repeating-linear-gradient(90deg,#ff605c 0 var(--w),#fff9df var(--w) calc(2 * var(--w)));
+  mask: linear-gradient(black 0 54%,transparent 54%),radial-gradient(ellipse 51% 48% at 50% 51%, black 98%,transparent) 0 0/var(--w) 100%;
+}
+.bs-layout {
+  display: grid;
+  grid-template: 'logo main' auto 'ticket main' auto 'tools main' auto / var(--side) var(--tray);
+  gap: 2.7dvh var(--gap);
+  align-items: center;
+  padding: 8.3dvh 0 2.3dvh;
+}
+.bs-logo {
+  grid-area: logo;
+  width: 116%;
+  margin-left: -8%;
+  filter: drop-shadow(0 6px 0 #0679ab55);
+  align-self: end;
+}
+.bs-type {
+  font-family: "Noto Sans CJK SC", "Noto Sans SC", sans-serif;
+  font-weight: 1000;
+  text-anchor: middle;
+  letter-spacing: 5px;
+}
+.bs-ticket, .bs-main, .bs-dialog {
+  background: var(--foam);
+  border: 4px solid var(--blue);
+  border-radius: 34px;
+  box-shadow: inset 0 -7px #ffdb97, inset 0 4px white, 0 6px 0 var(--blue), 0 14px 0 #08729e40;
+}
+.bs-ticket {
+  grid-area: ticket;
+  text-align: center;
+  position: relative;
+  padding: 0 6% 9%;
+  font-size: clamp(15px, 1.9dvh, 19px);
+}
+.bs-ribbon {
+  color: white;
+  background: linear-gradient(#ff796c,#ff4655);
+  text-shadow: 0 2px #c1343b;
+  border: 3px solid var(--blue);
+  border-radius: 24px;
+  box-shadow: inset 0 3px #ffb18c, 0 3px var(--blue);
+  font-size: 1.18em;
+  margin: -10px -11% 0;
+  height: clamp(46px, 6.2dvh, 63px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: .45em;
+}
+.bs-ribbon span { width: 2px; height: 1em; background: #fff9 }
+.bs-order h3 { color: #55728b; margin: 1.1em 0 .45em }
+.bs-targets, .bs-stats, .bs-tools, .bs-foot, .bs-foot span, .bs-meter {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.bs-targets {
+  gap: 5%;
+  font-size: 1.55em;
+  min-height: 3.5em;
+}
+.bs-targets > div { width: 26%; min-width: 0 }
+.bs-targets svg:not(.lucide) { width: 100%; margin: auto }
+.bs-targets b { display: grid; place-items: center; min-height: 1.25em }
+.bs-game b, .bs-game strong { font-family: "Arial Rounded MT Bold", "Noto Sans CJK SC", sans-serif; font-weight: 1000; font-variant-numeric: tabular-nums }
+.bs-stats { padding: 1em 0; margin-top: .9em; border-top: 2px dashed #e8cda1; color: #55728b }
+.bs-stats > div { width: 50% }
+.bs-stats > div + div { border-left: 2px dashed #e8cda1 }
+.bs-stats b { display: block; font-size: 2.1em; color: var(--blue) }
+.bs-stats .bs-turns { color: #f44556 }
+.bs-meter { gap: 5px; font-size: .9em }
+.bs-meter > div {
+  flex: 1;
+  height: 19px;
+  background: #d2eef2;
+  box-shadow: inset 0 3px 0 #aecfdb;
+  border: 2px solid #28638a;
+  border-radius: 20px;
+  overflow: hidden;
+}
+.bs-meter i { display: block; height: 100%; transition: width .3s; background: repeating-linear-gradient(-60deg,#ff9751 0 7px,#ffca44 7px 14px) }
+.bs-meter.ready i { background: #ff6574; animation: bs-flash .5s infinite alternate }
+.bs-tools { grid-area: tools; gap: 5%; align-self: start }
+.bs-tools button, .bs-x, .bs-foot button, .bs-primary {
+  background: var(--foam);
+  box-shadow: inset 0 -4px #ffd895, 0 4px var(--blue);
+  border: 3px solid var(--blue);
+  border-radius: 40px;
+}
+.bs-tools button { width: 19%; aspect-ratio: 1 }
+.bs-tools svg { width: 52%; height: 52%; stroke-width: 2.75 }
+.bs-main {
+  grid-area: main;
+  position: relative;
+  padding: 2.5% 2.5% 0;
+  border-radius: 6.5% / 6%;
+}
+.bs-well {
+  background: linear-gradient(#289ccc,#52d5de 88%);
+  border: 3px solid #194a78;
+  border-radius: 5%;
+  padding: 1.1%;
+  box-shadow: inset 0 7px 0 #13649580, inset 0 -4px #9cf6f2, 0 3px white;
+  overflow: hidden;
+}
+.bs-tray {
+  aspect-ratio: 1;
+  width: 100%;
+  display: grid;
+  grid-template: repeat(7,1fr) / repeat(7,1fr);
+  position: relative;
+  cursor: crosshair;
+  touch-action: none;
+  outline: none;
+  -webkit-touch-callout: none;
+}
+.bs-slot { position: relative; pointer-events: none }
+.bs-slot::before {
+  content: "";
+  position: absolute;
+  inset: 3%;
+  border-radius: 31%;
+  background: #07568f2e;
+  box-shadow: inset 0 2px 1px #1c65a033, 0 2px 0 #ffffff3b;
+  transition: background .12s;
+}
+.bs-slot.focus::before { outline: 3px solid white }
+.bs-slot.hit::before { background: #fff8b5aa }
+.bs-slot > div, .bs-line { position: absolute; inset: 0 }
+.bs-jelly { width: 100%; transition: transform .14s; filter: drop-shadow(0 3px 1px #00376255) }
+.bs-slot.selected .bs-jelly { transform: scale(1.12); filter: drop-shadow(0 0 4px white) }
+.bs-jelly.guide { animation: bs-jump 1.8s infinite }
+.bs-ice, .bs-line { pointer-events: none }
+.bs-rise { animation: bs-rise .32s ease-out both }
+.bs-pop i {
+  position: absolute;
+  top: 45%;
+  left: 45%;
+  width: 10%;
+  height: 10%;
+  background: white;
+  box-shadow: 0 0 6px #fff475;
+  border-radius: 50%;
+  animation: bs-pop .34s ease-out both;
+}
+.bs-rescue { animation: bs-rescue .32s both }
+.bs-bonus {
+  position: absolute;
+  inset: 41% 0 auto;
+  pointer-events: none;
+  text-align: center;
+  color: #fff586;
+  font-size: clamp(26px,3vw,40px);
+  paint-order: stroke fill;
+  -webkit-text-stroke: .2em var(--blue);
+  filter: drop-shadow(0 4px 0 #16457188);
+  animation: bs-bonus .33s ease-out both;
+}
+@keyframes bs-bonus {
+  from { transform: scale(.65) }
+  40% { transform: scale(1.12) }
+  to { transform: translateY(-85%); opacity: 0 }
+}
+.bs-foot {
+  justify-content: space-between;
+  min-height: clamp(68px, 9dvh, 90px);
+  padding: 0 1.4% 1.2%;
+  font-size: clamp(14px, min(1.4vw,2dvh),20px);
+  gap: 6px;
+}
+.bs-foot span { gap: .45em; text-align: left }
+.bs-foot span svg { flex: none; transform: rotate(-22deg) }
+.bs-foot button, .bs-primary {
+  white-space: nowrap;
+  padding: .55em .95em .7em;
+  font-size: .92em;
+  border-width: 2.5px;
+  background: linear-gradient(#ffef71,#ffc132);
+  box-shadow: inset 0 3px #fff9bd, inset 0 -4px #ff971f, 0 3px var(--blue);
+}
+.bs-foot b { background: #184577; color: white; border-radius: 1em; padding: 0 .36em }
+.bs-dialog {
+  margin: auto;
+  color: var(--blue);
+  width: min(410px, 94vw);
+  padding: 28px 24px;
+  text-align: center;
+  max-height: 88dvh;
+}
+.bs-dialog::backdrop { background: #10446686; backdrop-filter: blur(4px) }
+.bs-dialog h2 { font-size: 26px; margin-bottom: 18px }
+.bs-x { position: absolute; right: 14px; top: 16px; width: 40px; height: 40px }
+.bs-dialog strong { font-size: 32px; color: #fa4456 }
+.bs-primary { display: flex; width: 100%; font-size: 18px; margin: 20px auto 6px }
+.bs-secondary { margin-top: 15px }
+.bs-dialog p { font-weight: 700; line-height: 1.6; font-size: 14px; margin: 12px 0; color: #416183 }
+.bs-help p { display: flex; align-items: center; gap: 12px; text-align: left; font-size: 15px; color: var(--blue) }
+.bs-help svg { width: 38px; height: 38px; flex: none }
+.bs-levels { display: grid; grid-template-columns: repeat(4,1fr); gap: 10px }
+.bs-levels button { background: #bdf4fc; border: 2px solid; border-radius: 16px; padding: 8px 0; flex-direction: column; font-size: 20px }
+.bs-stars { display: flex; align-items: center; justify-content: center }
+.bs-stars svg { width: 48px; height: 48px }
+.bs-levels .bs-stars svg { width: 15px; height: 15px }
+.bs-warn { position: absolute; bottom: 0; background: white }
+@keyframes bs-jump { 18% { transform: scale(1.11) translateY(-4%); filter: drop-shadow(0 0 5px white) } 36% { transform: scale(1) } }
+@keyframes bs-rise { from { transform: translate(var(--dx),var(--dy)) } 80% { transform: translateY(-7%) } }
+@keyframes bs-pop { from { transform: translateY(0) scale(1.6) } to { transform: translateY(-600%) scale(.2); opacity: 0 } }
+@keyframes bs-rescue { to { transform: translateY(-240%) scale(.5); opacity: 0 } }
+@keyframes bs-drift { to { transform: translate(8px,-24px) } }
+@keyframes bs-flash { to { background: #ffda14 } }
+
+@media (max-height: 740px) and (min-width: 821px) {
+  .bs-layout { row-gap: 14px }
+  .bs-logo { width: min(95%,36dvh); margin: auto }
+  .bs-stats { padding: .6em 0; margin-top: .6em }
+  .bs-order h3 { margin: .8em 0 0 }
+  .bs-targets > div { width: 21% }
+  .bs-foot { min-height: 60px }
+  .bs-foot button { font-size: 14px }
+}
+@media (max-width: 820px), (max-aspect-ratio: 4/5) {
+  .bs-layout {
+    width: min(95vw, 52dvh, 595px);
+    grid-template: 'logo tools' auto 'ticket ticket' auto 'main main' auto / 46% 54%;
+    gap: clamp(14px, 2dvh, 24px) 0;
+    padding: 5dvh 0 2.4dvh;
+  }
+  .bs-awning { height: 4.8dvh }
+  .bs-logo { width: 102%; margin: 0 }
+  .bs-tools { gap: 4%; align-self: center; justify-content: flex-end }
+  .bs-tools button { width: 22%; border-width: 2px }
+  .bs-tools svg { width: 54%; height: 54% }
+  .bs-ticket, .bs-main { border-width: 3px; border-radius: 24px }
+  .bs-ticket {
+    display: grid;
+    grid-template-columns: 55% 45%;
+    padding: 0 3% 12px;
+    font-size: 13px;
+    align-items: center;
+  }
+  .bs-ribbon { grid-column: span 2; width: 60%; margin: -12px auto 7px; height: 34px; font-size: 15px; border-width: 2px; box-shadow: inset 0 2px #ffb18c,0 2px var(--blue) }
+  .bs-ribbon svg { width: 15px }
+  .bs-order:not(.daily) h3 { display: none }
+  .bs-order.daily h3 { margin: 0 }
+  .bs-order.daily .bs-targets { min-height: 0; font-size: 22px }
+  .bs-order { border-right: 2px dashed #e8cda1 }
+  .bs-targets { font-size: 18px; min-height: 3.55em; gap: 1% }
+  .bs-targets > div { width: 26%; max-width: 58px }
+  .bs-stats { padding: 0; margin: 0; border: 0; font-size: 13px }
+  .bs-stats b { font-size: 22px }
+  .bs-meter { grid-column: span 2; font-size: 13px; padding: 4px 4% 0 }
+  .bs-meter > div { height: 15px }
+  .bs-foot { min-height: 61px; font-size: clamp(12px,3.4vw,16px); padding: 0 0 5px }
+  .bs-foot span { gap: .25em }
+  .bs-foot span svg { width: 1.25em }
+  .bs-foot button { gap: 4px; padding: .55em .6em .7em; font-size: 13px; border-width: 2px }
+  .bs-foot button svg { width: 16px }
+  .bs-well { border-width: 2px }
+  .bs-main { padding: 2% 2% 0 }
+}
+@media (max-width:820px) and (min-width:460px) {
+  .bs-layout { width: min(94vw,46dvh,595px) }
+}
+@media (max-height:800px) and (max-width:820px) {
+  .bs-layout { width: min(95vw,48dvh); padding: 4dvh 0 12px; gap: 13px 0 }
+  .bs-ribbon { height: 30px; margin: -8px auto 4px }
+  .bs-targets > div { max-width: 42px }
+  .bs-targets { min-height: 0 }
+  .bs-meter { padding-top: 0 }
+  .bs-foot { min-height: 52px; font-size: 12px }
+}
