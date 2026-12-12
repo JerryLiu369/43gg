@@ -421,6 +421,23 @@ export const APP_REGISTRY: WorkspaceAppEntry[] = [
     sourceDir: 'src/apps/snow-rush',
     addedAt: '2026-12-12',
   },
+  {
+    id: 'ropebound',
+    title: '绳界',
+    subtitle: '闭环即陷阱 · 反向围猎',
+    description: '移动留下光线，绕出一块足够大的区域再回到起点，把圈内的追光兽一笔缝住。',
+    author: 'JerryLiu369',
+    model: 'GPT-6.3-Astra',
+    highlights: ['闭环捕获', '四幕追光兽', '键鼠 / 触屏双端'],
+    techLabel: '闭环动作',
+    tags: ['动作', '围猎', '路线规划', '触屏'],
+    category: 'action',
+    accent: 'cyan',
+    kind: 'react-lazy',
+    loader: () => import('./ropebound/index.tsx'),
+    sourceDir: 'src/apps/ropebound',
+    addedAt: '2026-12-12',
+  },
 ];
 
 /**

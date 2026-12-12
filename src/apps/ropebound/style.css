@@ -1,0 +1,68 @@
+.rb-game {
+  min-height: 100%; width: 100%; overflow: auto; color: #ecf4ff;
+  background: radial-gradient(circle at 50% 10%, #182d54 0, #07111f 52%, #030711 100%);
+  font-family: 'Plus Jakarta Sans', 'Noto Sans SC', system-ui, sans-serif;
+}
+.rb-shell { width: min(1120px, calc(100% - 28px)); margin: 0 auto; padding: 24px 0 20px; }
+.rb-header { display:flex; justify-content:space-between; align-items:flex-start; gap:20px; margin-bottom:16px; }
+.rb-kicker { display:block; color:#7de4ff; letter-spacing:.22em; font:600 10px/1.2 'JetBrains Mono', monospace; }
+.rb-header h1 { margin:6px 0 0; font:800 clamp(34px, 5vw, 58px)/.9 'Noto Sans SC', sans-serif; letter-spacing:.15em; }
+.rb-header p { margin:10px 0 0; color:#8ca4c7; font-size:13px; letter-spacing:.12em; }
+.rb-header-actions { display:flex; gap:8px; }
+.rb-icon, .rb-pause, .rb-card-close { width:38px; height:38px; display:grid; place-items:center; border:1px solid #294368; color:#a8c6ea; background:#0c1b31; border-radius:9px; cursor:pointer; }
+.rb-icon:hover, .rb-pause:hover, .rb-card-close:hover { border-color:#7de4ff; color:#fff; }
+.rb-stage-wrap { position:relative; aspect-ratio:16 / 10; min-height:460px; border:1px solid #294368; border-radius:18px; overflow:hidden; box-shadow:0 28px 70px rgba(0,0,0,.45), inset 0 0 0 1px rgba(255,255,255,.03); background:#071329; }
+.rb-canvas { width:100%; height:100%; display:block; touch-action:none; cursor:crosshair; }
+.rb-hud { position:absolute; inset:16px 18px auto; display:grid; grid-template-columns:1.05fr 1.8fr .8fr auto; align-items:end; gap:22px; pointer-events:none; text-shadow:0 2px 10px #020817; }
+.rb-hud span { display:block; color:#8ca4c7; font:600 10px/1.2 'JetBrains Mono', monospace; letter-spacing:.12em; text-transform:uppercase; }
+.rb-hud strong { display:block; margin-top:4px; font-size:15px; letter-spacing:.08em; }
+.rb-score strong { color:#ffd477; font:700 20px 'JetBrains Mono', monospace; }
+.rb-lives { display:flex; gap:4px; color:#ff7f9f; align-self:center; }
+.rb-progress { min-width:140px; }
+.rb-progress i { display:block; height:5px; margin-top:8px; background:#172d4b; border-radius:99px; overflow:hidden; }
+.rb-progress b { display:block; height:100%; background:linear-gradient(90deg,#7de4ff,#ffd477); border-radius:inherit; transition:width .2s; }
+.rb-message { position:absolute; left:50%; top:56px; transform:translateX(-50%); color:#c4dafa; font-size:12px; letter-spacing:.08em; white-space:nowrap; opacity:.95; pointer-events:none; }
+.rb-touch-controls { display:none; position:absolute; left:18px; bottom:18px; width:126px; height:126px; grid-template:repeat(2, 1fr)/repeat(3,1fr); gap:5px; }
+.rb-touch-controls button { border:1px solid #38587f; background:rgba(7,19,41,.82); color:#cae7ff; border-radius:10px; font-size:17px; touch-action:none; }
+.rb-touch-controls button:first-child { grid-column:2; } .rb-touch-controls button:nth-child(2) { grid-column:1; grid-row:2; } .rb-touch-controls button:nth-child(3) { grid-column:3; grid-row:2; } .rb-touch-controls button:nth-child(4) { grid-column:2; grid-row:3; }
+.rb-close { position:absolute; right:18px; bottom:18px; display:inline-flex; gap:7px; align-items:center; padding:12px 15px; border:1px solid #5e5971; background:rgba(33,23,52,.9); color:#ffd477; border-radius:10px; font-weight:700; cursor:pointer; touch-action:manipulation; }
+.rb-close:hover { border-color:#ffd477; background:#3a2948; }
+.rb-pause { position:absolute; right:18px; top:76px; width:34px; height:34px; background:rgba(7,19,41,.72); }
+.rb-modal-layer { position:absolute; inset:0; display:grid; place-items:center; padding:24px; background:rgba(1,6,16,.64); backdrop-filter:blur(7px); }
+.rb-card { position:relative; width:min(430px, 100%); padding:34px 34px 30px; border:1px solid #38587f; border-radius:16px; background:linear-gradient(145deg, rgba(17,37,66,.98), rgba(6,16,32,.98)); box-shadow:0 22px 60px rgba(0,0,0,.4); text-align:center; }
+.rb-menu-card { width:min(500px,100%); }
+.rb-card-mark { display:block; color:#7de4ff; font:400 42px/1 'Noto Sans SC', sans-serif; margin-bottom:10px; }
+.rb-card h2 { margin:0; font-size:26px; letter-spacing:.1em; }
+.rb-card p { color:#a5bad7; line-height:1.8; font-size:13px; margin:16px 0; }
+.rb-card p b { color:#e8f4ff; }
+.rb-rule-row { display:flex; justify-content:center; gap:20px; margin:22px 0; color:#bfd6ef; font-size:12px; }
+.rb-rule-row span { display:inline-flex; align-items:center; gap:6px; }
+.rb-rule-row svg { color:#ffd477; }
+.rb-primary, .rb-secondary { width:100%; display:flex; justify-content:center; align-items:center; gap:8px; min-height:44px; border-radius:9px; font-weight:700; letter-spacing:.04em; cursor:pointer; }
+.rb-primary { border:1px solid #7de4ff; background:#7de4ff; color:#06111f; }
+.rb-primary:hover { background:#b8f1ff; }
+.rb-secondary { margin-top:10px; border:1px solid #38587f; background:transparent; color:#c1d7f2; }
+.rb-card small { display:block; margin-top:15px; color:#718bae; font-size:11px; }
+.rb-card-close { position:absolute; right:13px; top:13px; width:30px; height:30px; }
+.rb-final-score { display:block; color:#ffd477; font:700 32px 'JetBrains Mono', monospace; margin:18px 0 20px; }
+.rb-footer { display:flex; justify-content:space-between; gap:15px; color:#6882a6; font:11px 'JetBrains Mono', monospace; padding:12px 4px 0; }
+.rb-footer i { display:inline-block; width:6px; height:6px; border-radius:50%; background:#7de4ff; margin-right:8px; box-shadow:0 0 10px #7de4ff; }
+@media (max-width: 700px) {
+  .rb-shell { width:calc(100% - 18px); padding-top:15px; }
+  .rb-header { margin-bottom:10px; }
+  .rb-header h1 { font-size:36px; }
+  .rb-header p { font-size:11px; }
+  .rb-stage-wrap { min-height:0; aspect-ratio:10 / 13; border-radius:13px; }
+  .rb-hud { inset:12px 12px auto; grid-template-columns:1fr 1fr; gap:12px; }
+  .rb-hud .rb-score { text-align:right; }
+  .rb-lives { position:absolute; right:0; top:49px; }
+  .rb-progress { grid-column:1 / -1; }
+  .rb-message { top:150px; font-size:10px; max-width:calc(100% - 20px); text-align:center; white-space:normal; }
+  .rb-touch-controls { display:grid; }
+  .rb-pause { top:82px; right:12px; }
+  .rb-close { right:12px; bottom:18px; }
+  .rb-footer { font-size:9px; flex-direction:column; gap:4px; }
+  .rb-card { padding:28px 22px 24px; }
+  .rb-card h2 { font-size:22px; }
+}
+@media (prefers-reduced-motion: reduce) { .rb-progress b { transition:none; } }
