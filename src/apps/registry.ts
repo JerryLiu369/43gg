@@ -404,6 +404,23 @@ export const APP_REGISTRY: WorkspaceAppEntry[] = [
     sourceDir: 'src/apps/boba-soda',
     addedAt: '2026-12-12',
   },
+  {
+    id: 'snow-rush',
+    title: '飞跃雪线',
+    subtitle: '单键滑雪 · 与自己的影子竞速',
+    description: '戴好绒线帽，踩上单板！按住压坡，松手摘星，再俯冲接住下坡。集满八颗星，带着彗星尾迹飞过雪松林。',
+    author: 'JerryLiu369',
+    model: 'GPT-6.3-Astra',
+    highlights: ['单键飞跃', '三条像素雪道', '最佳影子竞速'],
+    techLabel: '滑雪竞速',
+    tags: ['企鹅', '滑雪', '街机', '竞速', '像素', '触屏'],
+    category: 'racing',
+    accent: 'rose',
+    kind: 'react-lazy',
+    loader: () => import('./snow-rush'),
+    sourceDir: 'src/apps/snow-rush',
+    addedAt: '2026-12-12',
+  },
 ];
 
 /**

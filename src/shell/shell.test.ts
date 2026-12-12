@@ -45,6 +45,7 @@ test('APP_REGISTRY keeps every published app id and each entry has valid metadat
     'core-vac',
     'return-protocol',
     'boba-soda',
+    'snow-rush',
   ];
   for (const id of PUBLISHED_IDS) {
     const resolved = resolveAppId(id);
@@ -486,4 +487,14 @@ test('啵啵汽水厂的大厅摘要仅统计已完成的订单', async () => {
   assert.equal(read([3, 2, ...Array(10).fill(0)]), '已完成 2 单 · 5 星');
   assert.equal(read(Array(12).fill(0)), undefined);
   assert.equal(read('损坏'), undefined);
+});
+
+test('飞跃雪线大厅摘要只计入有完赛记录的雪道', async () => {
+  const { readHubSnapshot } = await import('./hubProgress.ts');
+  const progress = (raw: string) => readHubSnapshot(VALID_IDS, {
+    getItem: key => key === '43gg.snow_rush.records.v1' ? raw : null,
+  }).progressByAppId['snow-rush'];
+  assert.equal(progress('{'), undefined);
+  assert.equal(progress('{"records":[null,null,null]}'), undefined);
+  assert.equal(progress('{"records":[{"best":3951,"stars":80,"inputs":[0]},null,null]}'), '已滑完 1 / 3 条雪道');
 });

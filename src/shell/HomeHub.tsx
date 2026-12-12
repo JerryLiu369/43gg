@@ -953,6 +953,27 @@ const AppCoverGraphic: React.FC<{ app: WorkspaceAppEntry }> = ({ app }) => {
       </svg>
     );
   }
+  if (app.id === 'snow-rush') {
+    return (
+      <svg viewBox="0 0 320 180" className="w-full h-full group-hover:scale-[1.02] transition-transform duration-200 ease-out" fill="none" aria-hidden="true">
+        <PlateRegistrationMarks />
+        <rect x="52" y="22" width="216" height="136" rx="6" fill="#FAF8F4" stroke="#CFC7B8" strokeWidth="1.5" />
+        <circle cx="211" cy="60" r="19" fill="#EA580C" />
+        <path d="M53 120L92 72L144 117L182 72L199 89L216 81L267 126V151Q267 157 262 157H58Q53 157 53 151Z" fill="#E4DFD5"/>
+        <path d="M52 112Q86 132 121 105T183 106T268 130" stroke="#1C1917" strokeWidth="2.5"/>
+        <path d="M68 91Q124 3 189 97" stroke="#C2410C" strokeDasharray="4 5" strokeWidth="2" />
+        <g transform="translate(136 62) rotate(-18)" stroke="#1C1917" strokeWidth="2.2">
+          <ellipse rx="15" ry="20" fill="#1C1917"/>
+          <ellipse cx="5" cy="6" rx="9" ry="12" fill="#fff"/>
+          <path d="M-14 -4L-39 -18L-42 -10L-14 2H14V-4Z" fill="#EA580C" />
+          <rect x="-6" y="-15" width="23" height="10" rx="4" fill="#55CCCF"/>
+          <path d="M-17 -15Q-8 -39 14 -15Z" fill="#EA580C"/>
+          <path d="M-29 18Q-26 23 -18 23H22Q27 23 29 17" strokeWidth="4"/>
+        </g>
+      </svg>
+    );
+  }
+
   return <ProceduralCoverGraphic app={app} />;
 };
 

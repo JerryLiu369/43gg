@@ -496,6 +496,13 @@ function summarizeBobaSoda(storage: StorageReader): string | null {
   return earned.length ? `已完成 ${earned.length} 单 · ${earned.reduce((a, b) => a + b, 0)} 星` : null;
 }
 
+function summarizeSnowRush(storage: StorageReader): string | null {
+  const save = safeParseJson<{ records?: unknown }>(storage.getItem('43gg.snow_rush.records.v1'));
+  if (!Array.isArray(save?.records) || save.records.length !== 3) return null;
+  const completed = save.records.filter(r => Number.isInteger(r?.best) && r.best >= 120 && r.best <= 24000);
+  return completed.length ? `已滑完 ${completed.length} / 3 条雪道` : null;
+}
+
 export function readHubSnapshot(
   validAppIds: ReadonlyArray<string>,
   storage: StorageReader | null = getBrowserStorage(),
@@ -533,6 +540,7 @@ export function readHubSnapshot(
     ['ding-dong-tower', summarizeDingDongTower(storage)],
     ['core-vac', summarizeCoreVac(storage)],
     ['boba-soda', summarizeBobaSoda(storage)],
+    ['snow-rush', summarizeSnowRush(storage)],
   ];
 
   for (const [id, text] of summaries) {
