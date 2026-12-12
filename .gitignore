@@ -11,3 +11,6 @@ coverage/
 
 # Google AI Studio 本地产物（计划草稿等），不入库
 .aistudio/
+
+# Playwright 本地实机截图与调试轨迹
+/test-results/

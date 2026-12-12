@@ -29,3 +29,20 @@ jobs:
 
       - name: Run workspace checks
         run: npm run apps:check
+
+      - name: 安装 Chromium
+        run: npx playwright install --with-deps chromium
+
+      - name: 桌面与触屏试玩
+        run: npm run game:play
+
+      - name: 保存试玩截图与失败轨迹
+        if: ${{ !cancelled() }}
+        uses: actions/upload-artifact@v4
+        with:
+          name: playtests
+          path: |
+            test-results/**/*.png
+            test-results/**/trace.zip
+          if-no-files-found: ignore
+          retention-days: 7

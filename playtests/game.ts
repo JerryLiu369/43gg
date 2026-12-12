@@ -1,0 +1,58 @@
+import { test as base, expect, type Locator, type Page } from '@playwright/test';
+
+export { expect };
+
+type Game = {
+  mobile: boolean;
+  press: (target: Locator) => Promise<void>;
+  capture: (name: string) => Promise<void>;
+  reload: (ready: Locator) => Promise<void>;
+};
+
+async function checkWidth(page: Page) {
+  expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(
+    page.viewportSize()!.width,
+  );
+}
+
+// 文件名即应用 id。每个测试使用独立的浏览器上下文，不继承上次的教学或进度。
+export const test = base.extend<{ game: Game }>({
+  game: async ({ page, isMobile }, use, info) => {
+    const id = info.file.split(/[/\\]/).pop()!.replace(/\.spec\.ts$/, '');
+    const errors = new Set<string>();
+    page.on('pageerror', error => errors.add(error.message));
+    page.on('console', message => {
+      if (message.type() === 'error') errors.add(message.text());
+    });
+    page.on('response', response => {
+      if (response.status() >= 400) errors.add(`${response.status()} ${response.url()}`);
+    });
+    page.on('requestfailed', request => {
+      errors.add(`${request.failure()?.errorText} ${request.url()}`);
+    });
+
+    const mobile = !!isMobile;
+    const press = (target: Locator) => mobile ? target.tap() : target.click();
+    const back = page.getByTestId('back-to-hub');
+    await page.goto('/?app=' + encodeURIComponent(id));
+    await expect(back).toBeVisible();
+    await use({
+      mobile,
+      press,
+      async capture(name) {
+        await checkWidth(page);
+        await page.screenshot({ path: info.outputPath(name + '.png') });
+      },
+      async reload(ready) {
+        await press(page.getByTestId('reload-active-app'));
+        await expect(ready).toBeVisible();
+      },
+    });
+
+    await press(back);
+    await expect(page.getByTestId('hub-search-input')).toBeVisible();
+    await expect(page.locator('canvas, iframe')).toHaveCount(0);
+    await checkWidth(page);
+    expect([...errors], '控制台、页面异常和网络错误').toEqual([]);
+  },
+});

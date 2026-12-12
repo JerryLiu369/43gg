@@ -1,6 +1,6 @@
 # 43gg 大游戏
 
-免安装、点开即玩的网页精品大游戏合集——从玩法深度、美术建模光影到动作打击演出，全面对标大型 3A 与顶尖独立游戏标准，拒绝凑数低质小游戏。每款作品均原生适配桌面键鼠与手机触屏，内置交互式实战新手指引和三档难度，进度自动保存在本地浏览器里。
+43gg 收录免安装、点开即玩的网页游戏，支持桌面键鼠和手机触控。游戏进度保存在当前浏览器。
 
 **在线游玩：<https://jerryliu369.github.io/43gg/>**
 
@@ -40,7 +40,9 @@ npm run dev          # 开发服务器，http://localhost:3000
 npm test             # 单元测试（自动发现 src/**/*.test.ts）
 npm run typecheck    # TypeScript 类型检查
 npm run build        # 构建到 dist/
-npm run apps:check   # 提交前的完整检查：密钥检查、类型检查、单测、构建与产物审计
+npm run apps:check   # 工作区检查、类型检查、单测、构建与产物审计
+npx playwright install chromium  # 首次试玩前安装浏览器
+npm run game:play    # 运行已有桌面和手机竖屏试玩用例
 ```
 
 ## 技术栈与结构
@@ -51,23 +53,29 @@ React 19 + Vite + TypeScript + Tailwind CSS 4，3D 部分使用 Three.js。所�
 src/
 ├── App.tsx               外壳：路由分发与顶栏
 ├── apps/
-│   ├── registry.ts       游戏注册表，新增游戏只需在这里登记
+│   ├── registry.ts       游戏注册表，负责大厅展示与按需加载
 │   └── <id>/             各游戏源码（engine.ts 纯逻辑 + engine.test.ts 单测 + *App.tsx 视图）
 ├── shell/                大厅、路由、错误兜底
 ├── game/ render/ components/   CHRONO STAGE 的物理、渲染与界面
-docs/                     游戏手册与长期兼容约定
-skills/kasidia-frontend-law/   前端设计规范（KFL）
+docs/                     游戏制作标准、手册与长期兼容约定
+playtests/                双端实机试玩工具与用例
+skills/kasidia-frontend-law/   大厅与外壳设计规范（KFL）
 scripts/workspace.mjs     列表、检查与打包脚本
 ```
 
 ## 参与贡献
 
-欢迎提 Issue 和 PR，修复、平衡调整、新游戏都可以。动手前请先读：
+欢迎提 Issue 和 PR，修复、平衡调整、新游戏都可以。新作以《墨刃：一闪》和《曳星》的玩法深度与实机美术为底线，追求年度最佳独立游戏和年度游戏的完成度。
 
-- [`CONTRIBUTING.md`](CONTRIBUTING.md)：开发流程、新增游戏的步骤和 PR 要求；
-- [`docs/compatibility.md`](docs/compatibility.md)：不能破坏的链接、存档与注册表约定；
-- [`AGENTS.md`](AGENTS.md)：给编码 Agent 的工程规范与项目偏好，人类贡献者也可以参考；
-- [`skills/kasidia-frontend-law/SKILL.md`](skills/kasidia-frontend-law/SKILL.md) 与 [`kfl-spec.md`](kfl-spec.md)：界面设计规范与本项目的视觉契约。
+给编码 Agent 的新作任务可直接使用这段提示词。
+
+> 先读 AGENTS.md 和它链接的制作与兼容约定。为 43gg 创作一款能独立发行的原创游戏。自主选题，先做出值得玩家亲手演示的独特体验，再把后半程做到让熟练玩家也得重新思考。用桌面和手机实玩，找出最无聊的一段与最粗糙的一幕，改完重玩。交付完整作品、实机证据与验证结果。
+
+- [游戏制作与试玩标准](docs/game-quality.md) 涵盖选题、实机美术、玩法深度与返工复验。
+- [`CONTRIBUTING.md`](CONTRIBUTING.md) 介绍开发流程和 PR 要求。
+- [`docs/compatibility.md`](docs/compatibility.md) 说明链接、存档与注册表的兼容要求。
+- [`AGENTS.md`](AGENTS.md) 记录工程规范与项目偏好。
+- [`skills/kasidia-frontend-law/SKILL.md`](skills/kasidia-frontend-law/SKILL.md) 与 [`kfl-spec.md`](kfl-spec.md) 仅适用于大厅与外壳。
 
 ## 许可证
 
