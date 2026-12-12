@@ -29,6 +29,7 @@
 | 退件协议 | 反向弹幕肉鸽 | 你没有枪，只有退件权：吸住敌人的弹幕绕身成环，松手化作追踪纸飞机原路退回；管理过热、躲开扫描线，从八种员工福利中构筑，连退六封、讨伐三位机械首领。 | JerryLiu369 / Sonus in Qoder | [开始](https://jerryliu369.github.io/43gg/?app=return-protocol) |
 | 啵啵汽水厂 | 连线消除 | 拖线收取同色泡泡，闭环清色，攒气压让落点喷出十字水柱。十二关里破冰、浮瓶盖，也能挑战每日特调。 | JerryLiu369 / GPT-6.3-Astra | [开始](https://jerryliu369.github.io/43gg/?app=boba-soda) |
 | 飞跃雪线 | 单键滑雪竞速 | 按住压坡，松手飞跃，俯冲接住下坡。跟随星轨冲刺，挑战三条雪道上的个人最佳影子。 | JerryLiu369 / GPT-6.3-Astra | [开始](https://jerryliu369.github.io/43gg/?app=snow-rush) |
+| 绳界 | 闭环动作 | 移动留下光线，回到金色起点闭合一圈，把圈内追光兽缝住，穿过四幕天井织回白昼。 | JerryLiu369 / GPT-6.3-Astra | [开始](https://jerryliu369.github.io/43gg/?app=ropebound) |
 
 ## 本地运行
 

@@ -46,6 +46,7 @@ test('APP_REGISTRY keeps every published app id and each entry has valid metadat
     'return-protocol',
     'boba-soda',
     'snow-rush',
+    'ropebound',
   ];
   for (const id of PUBLISHED_IDS) {
     const resolved = resolveAppId(id);
