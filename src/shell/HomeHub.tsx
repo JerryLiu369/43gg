@@ -934,6 +934,25 @@ const AppCoverGraphic: React.FC<{ app: WorkspaceAppEntry }> = ({ app }) => {
     );
   }
 
+  if (app.id === 'boba-soda') {
+    return (
+      <svg viewBox="0 0 320 180" className="w-full h-full group-hover:scale-[1.02] transition-transform duration-200 ease-out" fill="none" aria-hidden="true">
+        <PlateRegistrationMarks />
+        <g stroke="#1C1917" strokeWidth="2" strokeLinejoin="round">
+          <path d="M86 24H52L64 52H86M234 24H268L256 52H234" strokeDasharray="3 4" />
+          <path d="M141 26V53C141 70 113 74 113 98V149Q113 157 121 157H199Q207 157 207 149V98C207 74 179 70 179 53V26Z" fill="#FAF8F4" />
+          <path d="M114 104Q137 86 160 101T206 99V149Q206 156 199 156H121Q114 156 114 149Z" fill="#0F766E" stroke="none" />
+          <rect x="135" y="18" width="50" height="13" rx="3" fill="#C2410C" />
+          <path d="M124 92Q127 81 139 74M152 43V54" strokeLinecap="round" />
+          <path d="M68 68L42 103L78 129M241 121L274 86L238 59" />
+          {[[68,68],[42,103],[78,129],[241,121],[274,86],[238,59]].map(([cx,cy]) =>
+            <circle key={cx} cx={cx} cy={cy} r="11" fill={cx < 100 ? '#0F766E' : '#C2410C'} />)}
+          <circle cx="136" cy="131" r="9" fill="#FAF8F4" /><circle cx="177" cy="86" r="10" fill="#C2410C" />
+          <circle cx="158" cy="114" r="4" fill="#FAF8F4" /><circle cx="186" cy="133" r="6" fill="#FAF8F4" />
+        </g>
+      </svg>
+    );
+  }
   return <ProceduralCoverGraphic app={app} />;
 };
 
