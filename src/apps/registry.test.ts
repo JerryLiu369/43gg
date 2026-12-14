@@ -1,22 +1,21 @@
 import assert from 'node:assert/strict';
-import { existsSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import test from 'node:test';
-import { APP_REGISTRY, resolveAppId } from './registry.ts';
-
-// 引入双端试玩前已发布、尚无浏览器脚本的作品。补齐用例后从这里移除。
-const pendingPlaytests = [
-  'chrono-stage', 'lucky-landlord', 'astral-orrery', 'xuanji-breach',
-  'meridian-rails', 'fangcun-realms', 'inch-of-shade', 'moon-mirror',
-  'mistlight-voyage', 'ember-forge', 'symphony-raid', 'ji-ji-feng',
-  'ding-dong-tower', 'core-vac', 'return-protocol', 'boba-soda', 'snow-rush',
-];
+import { APP_REGISTRY } from './registry.ts';
+import { pendingPlaytests } from '../../playtests/coverage.ts';
 
 test('新作需提供可复现的双端试玩脚本', () => {
-  const pending = new Set(pendingPlaytests.map(resolveAppId));
   for (const { id } of APP_REGISTRY) {
-    if (pending.has(id)) continue;
+    if (pendingPlaytests.has(id)) continue;
     const file = `playtests/${id}.spec.ts`;
     assert.ok(existsSync(new URL('../../' + file, import.meta.url)),
       `请在 ${file} 验证核心操作及其后果，参见 docs/game-quality.md`);
+  }
+});
+
+test('大厅游戏均有 README 直达链接', () => {
+  const readme = readFileSync(new URL('../../README.md', import.meta.url), 'utf8');
+  for (const { id } of APP_REGISTRY) {
+    assert.ok(readme.includes(`?app=${id})`), `请在 README 游戏列表追加 ${id} 的直达链接`);
   }
 });
