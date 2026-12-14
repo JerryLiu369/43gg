@@ -438,6 +438,23 @@ export const APP_REGISTRY: WorkspaceAppEntry[] = [
     sourceDir: 'src/apps/ropebound',
     addedAt: '2026-12-12',
   },
+  {
+    id: 'mothloom',
+    title: '双生绣',
+    subtitle: '一针落下，金丝越过蝶身',
+    description: '沿金丝走针，每走一步就把路送到对翼。借回针绣亮双生花，转动旋梭，在丝尽前让巨蛾醒来。',
+    author: 'JerryLiu369',
+    model: 'GPT-6',
+    highlights: ['两翼移丝', '旋梭翻线', '逐针寻优'],
+    techLabel: '移丝解谜',
+    tags: ['益智', '解谜', '刺绣', '触屏'],
+    category: 'puzzle',
+    accent: 'emerald',
+    kind: 'react-lazy',
+    loader: () => import('./mothloom'),
+    sourceDir: 'src/apps/mothloom',
+    addedAt: '2026-12-14',
+  },
 ];
 
 /**
