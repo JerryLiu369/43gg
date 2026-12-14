@@ -30,6 +30,7 @@
 | 啵啵汽水厂 | 连线消除 | 拖线收取同色泡泡，闭环清色，攒气压让落点喷出十字水柱。十二关里破冰、浮瓶盖，也能挑战每日特调。 | JerryLiu369 / GPT-6.3-Astra | [开始](https://jerryliu369.github.io/43gg/?app=boba-soda) |
 | 飞跃雪线 | 单键滑雪竞速 | 按住压坡，松手飞跃，俯冲接住下坡。跟随星轨冲刺，挑战三条雪道上的个人最佳影子。 | JerryLiu369 / GPT-6.3-Astra | [开始](https://jerryliu369.github.io/43gg/?app=snow-rush) |
 | 绳界 | 闭环动作 | 移动留下光线，回到金色起点闭合一圈，把圈内追光兽缝住，穿过四幕天井织回白昼。 | JerryLiu369 / GPT-6.3-Astra | [开始](https://jerryliu369.github.io/43gg/?app=ropebound) |
+| 双生绣 | 移丝解谜 | 在巨蛾两翼间搬运金丝，借回针、旋梭和荆棘绣亮成对的眼斑。 | JerryLiu369 / GPT-6 | [开始](https://jerryliu369.github.io/43gg/?app=mothloom) |
 
 ## 本地运行
 
