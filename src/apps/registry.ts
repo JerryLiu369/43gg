@@ -444,7 +444,7 @@ export const APP_REGISTRY: WorkspaceAppEntry[] = [
     subtitle: '一针落下，金丝越过蝶身',
     description: '沿金丝走针，每走一步就把路送到对翼。借回针绣亮双生花，转动旋梭，在丝尽前让巨蛾醒来。',
     author: 'JerryLiu369',
-    model: 'GPT-6',
+    model: 'GPT-6.3-Astra',
     highlights: ['两翼移丝', '旋梭翻线', '逐针寻优'],
     techLabel: '移丝解谜',
     tags: ['益智', '解谜', '刺绣', '触屏'],
