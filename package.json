@@ -12,6 +12,7 @@
     "typecheck": "tsc --noEmit",
     "test": "node --test \"src/**/*.test.ts\"",
     "game:play": "playwright test",
+    "game:review": "node scripts/review.ts",
     "apps:list": "node scripts/workspace.mjs list",
     "apps:check": "node scripts/workspace.mjs check",
     "build:pages": "node scripts/workspace.mjs stage-pages"

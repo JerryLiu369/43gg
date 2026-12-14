@@ -1,3 +1,5 @@
+import { writeFileSync } from 'node:fs';
+import { stages } from './evidence';
 import { test as base, expect, type Locator, type Page } from '@playwright/test';
 
 export { expect };
@@ -31,6 +33,8 @@ export const test = base.extend<{ game: Game }>({
       errors.add(`${request.failure()?.errorText} ${request.url()}`);
     });
 
+    const captures: string[] = [];
+    let refreshed = false;
     const mobile = !!isMobile;
     const press = (target: Locator) => mobile ? target.tap() : target.click();
     const back = page.getByTestId('back-to-hub');
@@ -42,10 +46,12 @@ export const test = base.extend<{ game: Game }>({
       async capture(name) {
         await checkWidth(page);
         await page.screenshot({ path: info.outputPath(name + '.png') });
+        if (stages.some(stage => stage === name)) captures.push(name);
       },
       async reload(ready) {
         await press(page.getByTestId('reload-active-app'));
         await expect(ready).toBeVisible();
+        refreshed = true;
       },
     });
 
@@ -54,5 +60,8 @@ export const test = base.extend<{ game: Game }>({
     await expect(page.locator('canvas, iframe')).toHaveCount(0);
     await checkWidth(page);
     expect([...errors], '控制台、页面异常和网络错误').toEqual([]);
+    if (info.status === 'passed' && info.expectedStatus === 'passed') {
+      writeFileSync(info.outputPath(`${id}.${info.project.name}.json`), JSON.stringify({ captures, refreshed }));
+    }
   },
 });

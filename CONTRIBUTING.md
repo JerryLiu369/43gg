@@ -4,12 +4,9 @@
 
 ## 项目怎么开发
 
-`main` 是唯一的主分支，推送到 `main` 后会自动发布到 GitHub Pages。改动有两个来源：
+`main` 是唯一主分支，合入后自动发布到 GitHub Pages。请从最新 `main` 开独立分支，提交到自己的可写远端，向上游 `main` 发起 PR。不要直接覆盖主分支。Google AI Studio 用户也应从最新版本新建工程并保留无关文件，`.aistudio/` 不入库。
 
-- **Google AI Studio**：维护者每次从最新的 `main` 新建一个 AI Studio 工程，在里面开发新游戏，完成后强制推送回 `main`。AI Studio 内的 Agent 按 [`AGENTS.md`](AGENTS.md) 工作。
-- **外部维护与 PR**：维护者使用的其他编码 Agent，以及外部贡献者，通过普通提交或 PR 修改 `main`。
-
-AI Studio 的强制推送会覆盖它开工之后 `main` 上的新提交。所以 PR 合入后，维护者下一次在 AI Studio 开工前会先从最新 `main` 新建工程。如果你的 PR 合入后又消失了，请开 Issue 说明。
+给编码 Agent 的默认委托是新会话中只发「请进行一下工作」。[工作区约定](AGENTS.md) 规定从选题到交付 PR 的完整流程。需要比较不同 Agent 时，参照[一句话创作评测](docs/benchmark.md)记录条件和试玩结果。明确的维护、问答或局部请求仍按原任务执行。
 
 ## 新增一款游戏
 
@@ -29,9 +26,9 @@ npm install
 npm run apps:check
 ```
 
-`apps:check` 检查 Git 跟踪的环境文件、必需文件、类型、单测、新作试玩脚本是否存在、构建和产物。PR 另用 Chromium 运行双端试玩，保存截图和失败轨迹 7 天。发布工作流仍运行 `apps:check`。
+`apps:check` 检查 Git 跟踪的环境文件、必需文件、类型、单测、新作试玩脚本是否存在、构建和产物。PR 另用 `npm run game:review` 运行全部 Chromium 双端试玩，检查新作实机证据并生成对照图。CI 的 `playtests` 产物保留原图、对照图和失败轨迹 7 天。发布工作流仍运行 `apps:check`。
 
-涉及界面的改动请在桌面 1440×900 和手机竖屏 390×844 实际操作，检查刷新与返回大厅。新作按 [双端试玩](docs/game-quality.md#双端试玩) 运行 `npm run game:play -- <id>.spec.ts`。PR 附实机截图或录屏，写明复现步骤和未验证项。
+涉及界面的改动请在桌面 1440×900 和手机竖屏 390×844 实际操作，检查刷新与返回大厅。新作按 [双端试玩](docs/game-quality.md#双端试玩) 运行 `npm run game:review -- <id>`，打开 `test-results/<id>-review.png` 并检查原图。按 [PR 模板](.github/pull_request_template.md) 写明实机证据位置、复现步骤、返工和未验证项。
 
 ## 约定
 

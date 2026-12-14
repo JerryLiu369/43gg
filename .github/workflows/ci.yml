@@ -33,8 +33,8 @@ jobs:
       - name: 安装 Chromium
         run: npx playwright install --with-deps chromium
 
-      - name: 桌面与触屏试玩
-        run: npm run game:play
+      - name: 桌面与触屏试玩，核对新作实机证据
+        run: npm run game:review
 
       - name: 保存试玩截图与失败轨迹
         if: ${{ !cancelled() }}

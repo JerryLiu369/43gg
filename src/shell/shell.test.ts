@@ -59,6 +59,7 @@ test('APP_REGISTRY keeps every published app id and each entry has valid metadat
 
   for (const app of APP_REGISTRY) {
     assert.match(app.id, /^[a-z0-9-]+$/);
+    assert.ok(PUBLISHED_IDS.includes(app.id), `请把 ${app.id} 追加到 PUBLISHED_IDS`);
     assert.ok(!seenIds.has(app.id), `Duplicate app id: ${app.id}`);
     seenIds.add(app.id);
 
@@ -246,6 +247,20 @@ test('workspace enforces vendored KFL skill, AGENTS.md memory bank, kfl-spec.md,
   assert.match(agentsDoc, /Agent 能力加强规范/);
   assert.match(agentsDoc, /自有工程方法论/);
   assert.match(agentsDoc, /演进沉淀日志/);
+});
+
+test('各 Agent 说明文件指向同一条开工口令与 PR 流程', () => {
+  const read = (file: string) => fs.readFileSync(path.join(REPO_ROOT, file), 'utf8');
+  for (const file of ['CLAUDE.md', 'GEMINI.md', '.github/copilot-instructions.md', '.cursor/rules/43gg.mdc']) {
+    const entry = read(file);
+    assert.ok(entry.includes('AGENTS.md') && entry.includes('请进行一下工作'), file);
+  }
+  const instructions = read('AGENTS.md');
+  assert.match(instructions, /请进行一下工作/);
+  assert.match(instructions, /gh pr create --base main/);
+  assert.match(instructions, /game:review/);
+  assert.ok(read('README.md').includes('> 请进行一下工作'));
+  assert.ok(read('docs/benchmark.md').includes('> 请进行一下工作'));
 });
 
 test('hubProgress reads real local milestones safely and ignores unplayed or malformed entries', async () => {
