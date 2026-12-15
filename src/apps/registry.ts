@@ -455,6 +455,24 @@ export const APP_REGISTRY: WorkspaceAppEntry[] = [
     sourceDir: 'src/apps/mothloom',
     addedAt: '2026-12-14',
   },
+  {
+    id: 'jian-feng',
+    title: '剪风',
+    subtitle: '云上斗线 · 以风断鸢',
+    description:
+      '在绢本设色的高空放一只纸鸢：拉线聚劲、借风提速，把鸢飞到对手线的另一侧交叉成 ✕，在线劲较力中割断对方，四折赶风会讨伐云上风伯，胜后开启无尽风。',
+    author: 'JerryLiu369',
+    model: 'DeepSeek-Flash',
+    highlights: ['两线交叉较力断鸢', '四折赶风会与无尽风', '八道线诀改变打法'],
+    techLabel: '云上斗线',
+    tags: ['动作', '纸鸢', '斗线', '风带', '首领讨伐', '触屏'],
+    category: 'action',
+    accent: 'amber',
+    kind: 'react-lazy',
+    loader: () => import('./jian-feng'),
+    sourceDir: 'src/apps/jian-feng',
+    addedAt: '2026-12-15',
+  },
 ];
 
 /**
