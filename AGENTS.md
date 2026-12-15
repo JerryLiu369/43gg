@@ -44,6 +44,12 @@
 - **适中难度曲线**让玩家先学会、再犯错、再掌握。挑出最可能卡住的地方，用固定输入或种子实测替代打法、补救窗口和快速重试。
 - **多端可玩**从第一版场景就同时试键鼠和触控。连续模拟可分开逻辑时钟与渲染帧，解谜可用求解器检查捷径，经营可对比长期策略的收益与失衡点。
 
+### 连续模拟与 WebGL 试玩
+
+- 实时物理容易受慢机器影响时，在专属用例用 `test.use({ pauseAtTestId: '开始按钮的测试标识' })`。公共工具在导航前安装 Playwright 时钟，菜单就绪后暂停。用真实键鼠或触控输入，显式推进时间并断言可见结果。未启用的用例沿用真实时间。
+- 需要逐帧触发动画或定时器时用 `page.clock.runFor(ms)`。仅当游戏会补跑固定物理步并插值输入时，才用 `page.clock.fastForward(ms)` 合并绘制。单次推进不超过控制器补帧上限，核对游戏内时间。暂停后不要空等下一帧。
+- 3D 游戏可用 `src/playtestWebGL.ts` 的 `softwareGL()` 识别 SwiftShader 等软件光栅器，按需把渲染倍率调到 0.5，保持 CSS 尺寸和输入坐标不变。开发环境用 `bindCapture(renderer, draw)` 绑定只重绘当前场景的回调，销毁时调用返回的解绑函数。用例配置 `webglCanvas` 为画布选择器，`game.capture` 会临时恢复至少 1 倍分辨率、检查画布并在截图后还原。勿用虚拟时间或降采样结果推算真机帧率。
+
 ## 交付前
 
 - 新游戏写 `playtests/<id>.spec.ts`，用 [试玩工具](playtests/game.ts) 检查真实操作后的状态变化。用 `npm run game:play -- <id>.spec.ts` 调试。按[双端试玩](docs/game-quality.md#双端试玩)记录普通游玩、关键选择前后和后段（`normal`、`before`、`after`、`late`），验证刷新、失败恢复和重玩。交付前运行 `npm run game:review -- <id>`，打开 `test-results/<id>-review.png` 及原图复查。禁止把新作列入旧作豁免或削弱公共检查。

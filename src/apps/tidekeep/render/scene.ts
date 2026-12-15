@@ -1,3 +1,4 @@
+import { bindCapture, softwareGL } from '../../../playtestWebGL.ts';
 import * as THREE from 'three';
 import { mergeGeometries } from 'three/examples/jsm/utils/BufferGeometryUtils.js';
 import { CELL } from '../core/beach.ts';
@@ -104,6 +105,7 @@ export class TideScene {
   portrait = false;
   /** 软件光栅化：画面降级保流畅 */
   readonly software: boolean;
+  private unbindCapture?: () => void;
 
   constructor(canvas: HTMLCanvasElement, session: Session) {
     this.session = session;
@@ -111,6 +113,9 @@ export class TideScene {
     this.software = softwareGL();
     // 软件渲染（无显卡的机器、无头浏览器）关掉多重采样，分辨率由控制器压低
     this.renderer = new THREE.WebGLRenderer({ canvas, antialias: !this.software, powerPreference: 'high-performance' });
+    if (import.meta.env.DEV) {
+      this.unbindCapture = bindCapture(this.renderer, () => this.renderer.render(this.scene, this.camera));
+    }
     this.renderer.outputColorSpace = THREE.LinearSRGBColorSpace;
     this.renderer.setClearColor(0x000000, 1);
     const n = NX * NY;
@@ -755,6 +760,7 @@ export class TideScene {
     for (const d of this.disposables) d.dispose();
     this.disposables = [];
     this.scene.clear();
+    this.unbindCapture?.();
     this.renderer.dispose();
     this.renderer.forceContextLoss();
   }
@@ -978,19 +984,4 @@ function bouldersGeometry(seed: number, session: Session) {
   const merged = mergeGeometries(parts.map(p => (p.index ? p.toNonIndexed() : p)), false)!;
   for (const p of parts) p.dispose();
   return merged;
-}
-
-/** 是否跑在软件光栅化上（SwiftShader、llvmpipe 等） */
-function softwareGL() {
-  try {
-    const c = document.createElement('canvas');
-    const gl = (c.getContext('webgl2') ?? c.getContext('webgl')) as WebGLRenderingContext | null;
-    if (!gl) return false;
-    const ext = gl.getExtension('WEBGL_debug_renderer_info');
-    const name = String(gl.getParameter(ext ? ext.UNMASKED_RENDERER_WEBGL : gl.RENDERER));
-    gl.getExtension('WEBGL_lose_context')?.loseContext();
-    return /swiftshader|llvmpipe|softpipe|software|basic render/i.test(name);
-  } catch {
-    return false;
-  }
 }

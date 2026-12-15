@@ -1,6 +1,8 @@
 import type { Page } from '@playwright/test';
 import { expect, test } from './game';
 
+test.use({ pauseAtTestId: 'tk-start', webglCanvas: '.tk-canvas' });
+
 type Probe = {
   day: string;
   phase: 'play' | 'ebb' | 'done';
@@ -44,12 +46,8 @@ const points = (page: Page, grid: [number, number][]) =>
     grid,
   );
 
-/**
- * 按住画布沿折线来回拖，直到条件满足。桌面用鼠标，手机用触摸。
- * settle 为真时每到一个落点停一帧，沙会在落点附近多挖或多堆一点；
- * 为假时像人一样一口气拖过去，游戏把每帧拖过的路平分给各个模拟步，沙沿整条线铺开。
- */
-async function stroke(page: Page, mobile: boolean, path: Pt[], done: () => Promise<boolean>, maxMoves = 120, settle = true) {
+// 每个落点推进 100 ms，控制器把路径均分给 6 个 1/60 秒物理步，倍速时为 12 步。
+async function stroke(page: Page, mobile: boolean, path: Pt[], done: () => Promise<boolean>) {
   const cdp = mobile ? await page.context().newCDPSession(page) : null;
   const touch = (type: 'touchStart' | 'touchMove' | 'touchEnd', p?: Pt) =>
     cdp!.send('Input.dispatchTouchEvent', { type, touchPoints: p ? [{ x: Math.round(p.x), y: Math.round(p.y), id: 1 }] : [] });
@@ -58,22 +56,23 @@ async function stroke(page: Page, mobile: boolean, path: Pt[], done: () => Promi
     await page.mouse.move(path[0].x, path[0].y);
     await page.mouse.down();
   }
-  // 来回抹过整条线
-  const nextFrame = () => page.evaluate(() => new Promise<void>(r => requestAnimationFrame(() => r())));
-  let ok = false;
   const pass = [...path.slice(1), ...path.slice(0, -1).reverse()];
-  for (let n = 0; n < maxMoves && !(ok = await done()); n++) {
-    for (const p of pass.length ? pass : path) {
-      if (cdp) await touch('touchMove', p);
-      else await page.mouse.move(p.x, p.y, { steps: settle ? 2 : 1 });
-      if (settle) await nextFrame();
+  try {
+    for (let n = 0; n < 10; n++) {
+      for (const p of pass) {
+        if (cdp) await touch('touchMove', p);
+        else await page.mouse.move(p.x, p.y);
+        await page.clock.fastForward(100);
+      }
+      if (await done()) return true;
     }
+    return false;
+  } finally {
+    if (cdp) {
+      await touch('touchEnd');
+      await cdp.detach();
+    } else await page.mouse.up();
   }
-  if (cdp) {
-    await touch('touchEnd');
-    await cdp.detach();
-  } else await page.mouse.up();
-  return ok;
 }
 
 /** 在两点之间插值成一串落点 */
@@ -82,7 +81,7 @@ function line(a: [number, number], b: [number, number], n: number): [number, num
 }
 
 test('第一天：从水边挖湿沙，在城堡前堆墙拍实，浪打在墙上', async ({ page, game }) => {
-  test.setTimeout(480_000);
+  test.setTimeout(180_000);
   const start = page.getByTestId('tk-start');
   await expect(start).toBeVisible();
   await expect(page.getByTestId('tk-day-d2')).toBeDisabled();
@@ -112,27 +111,29 @@ test('第一天：从水边挖湿沙，在城堡前堆墙拍实，浪打在墙�
 
   // 墙从左塔拉到右塔，离城几步远，浪先撞墙
   const wallLine = await points(page, line([keepX - 9, keepY - 13], [keepX + 9, keepY - 13], 3));
-  expect(await stroke(page, game.mobile, wallLine, async () => Number(await bucket.getAttribute('data-fill')) <= 0.01, 120, false)).toBe(true);
+  expect(await stroke(page, game.mobile, wallLine, async () => Number(await bucket.getAttribute('data-fill')) <= 0.01)).toBe(true);
   await expect(tutorial).toContainText('3 / 3');
   // 拍实
-  await game.press(page.getByTestId('tk-tool-pat'));
+  if (game.mobile) await game.press(page.getByTestId('tk-tool-pat'));
+  else await page.keyboard.press('3');
   expect(
-    await stroke(page, game.mobile, wallLine, async () => !(await tutorial.isVisible()), 120, false),
+    await stroke(page, game.mobile, wallLine, async () => !(await tutorial.isVisible())),
   ).toBe(true);
   s = await probe(page);
   expect(s.piledFront - piled0, '城堡前多出一道沙墙').toBeGreaterThan(0.025);
   expect(s.towers.every(t => !t.fallen)).toBe(true);
 
-  // 潮水开始走，墙迎上第一道浪：墙前积起水，墙后的城堡还是干的
+  // 推进到第一道浪过后，核对潮汐时钟与塔的状态
   await game.press(page.getByTestId('tk-fast'));
-  await expect.poll(async () => (await probe(page)).tt, { timeout: 120_000 }).toBeGreaterThan(12);
+  for (let i = 0; i < 61; i++) await page.clock.fastForward(100);
+  expect((await probe(page)).tt - s.tt).toBeCloseTo(12.2, 2);
   await expect(page.getByTestId('tk-tide')).toContainText('潮水回头');
   s = await probe(page);
   expect(s.piledFront).toBeGreaterThan(0.02);
   expect(s.towers.every(t => t.hp > 0.9)).toBe(true);
   await game.capture('after');
 
-  // 普通游玩：再挖一桶，补在墙上
+  // 普通游玩：再挖一桶准备补墙
   await game.press(page.getByTestId('tk-fast'));
   await game.press(page.getByTestId('tk-tool-dig'));
   s = await probe(page);
@@ -142,7 +143,7 @@ test('第一天：从水边挖湿沙，在城堡前堆墙拍实，浪打在墙�
 });
 
 test('大潮夜：沟底渗出水，改往高处堆沙', async ({ page, game }) => {
-  test.setTimeout(480_000);
+  test.setTimeout(180_000);
   await page.evaluate(save => localStorage.setItem('43gg.tidekeep.progress.v1', JSON.stringify(save)), LATE_SAVE);
   const d5 = page.getByTestId('tk-day-d5');
   await game.reload(d5);
@@ -174,28 +175,63 @@ test('大潮夜：沟底渗出水，改往高处堆沙', async ({ page, game }) 
     await game.press(page.getByTestId('tk-tool-pile'));
     await stroke(page, game.mobile, dumps[k % 2], async () => Number(await bucket.getAttribute('data-fill')) <= 0.01);
   }
-  // 潮位高过沟底：水从沙里渗上来，提示改变做法
-  await expect.poll(async () => (await probe(page)).seep, { timeout: 120_000 }).toBeGreaterThan(0);
+  // 潮位高过沟底，先让渗水汇成水洼。取沙过程也会涨水，在真正回填前测水深。
+  expect((await probe(page)).seep).toBeGreaterThan(0);
+  for (let i = 0; i < 15 && (await cell(page, keepX, ditchY)).h < 0.045; i++) {
+    await page.clock.fastForward(100);
+  }
   await expect(page.getByTestId('tk-seep')).toContainText('往高处堆');
   await game.capture('late');
-
-  // 应对：把沟填回去，在主塔前垫高
+  if (Number(await bucket.getAttribute('data-fill')) < 0.95) {
+    await game.press(page.getByTestId('tk-tool-dig'));
+    const far = await points(page, line([keepX - 14, ditchY - 12], [keepX + 14, ditchY - 12], 3));
+    expect(await stroke(page, game.mobile, far, async () => Number(await bucket.getAttribute('data-fill')) >= 0.95)).toBe(true);
+  }
   const ditch0 = await cell(page, keepX, ditchY);
   expect(ditch0.b, '沟底比原来的沙面低').toBeLessThan(ditch0.b0 - 0.03);
   expect(ditch0.h, '沟里积着渗出来的水').toBeGreaterThan(0.003);
   await game.press(page.getByTestId('tk-tool-pile'));
   const fill = await points(page, line([keepX - 3, ditchY], [keepX + 3, ditchY], 3));
-  // 桶不满就先去海边远处补满，不在城边挖
-  if (Number(await bucket.getAttribute('data-fill')) < 0.95) {
-    await game.press(page.getByTestId('tk-tool-dig'));
-    const far = await points(page, line([keepX - 14, ditchY - 12], [keepX + 14, ditchY - 12], 6));
-    await stroke(page, game.mobile, far, async () => Number(await bucket.getAttribute('data-fill')) >= 0.95);
-    await game.press(page.getByTestId('tk-tool-pile'));
-  }
   expect(await stroke(page, game.mobile, fill, async () => Number(await bucket.getAttribute('data-fill')) <= 0.01)).toBe(true);
   const ditch1 = await cell(page, keepX, ditchY);
   expect(ditch1.b, '沟底被垫高').toBeGreaterThan(ditch0.b + 0.008);
   expect(ditch1.h, '积水被挤走').toBeLessThan(ditch0.h);
   s = await probe(page);
   expect(s.towers.find(t => t.kind === 'keep')!.fallen).toBe(false);
+});
+
+test('掏空塔脚后主塔倒塌，再守一次重置城堡', async ({ page, game }) => {
+  test.setTimeout(180_000);
+  const begin = page.getByTestId('tk-begin');
+  await game.press(page.getByTestId('tk-start'));
+  await game.press(begin);
+  await game.press(page.getByRole('button', { name: '跳过' }));
+  await game.press(page.getByTestId('tk-fast'));
+  const { keepX: x, keepY: y } = (await probe(page)).grid;
+  const foot = await points(page, line([x - 5, y - 5], [x + 5, y - 5], 3));
+  const away = await points(page, line([x - 9, y - 24], [x + 9, y - 24], 3));
+  for (let k = 0; k < 6 && (await probe(page)).phase === 'play'; k++) {
+    await game.press(page.getByTestId('tk-tool-dig'));
+    await stroke(page, game.mobile, foot, async () => {
+      const s = await probe(page);
+      return s.bucket > 0.95 || s.phase !== 'play';
+    });
+    if ((await probe(page)).phase !== 'play') break;
+    await game.press(page.getByTestId('tk-tool-pile'));
+    await stroke(page, game.mobile, away, async () => {
+      const s = await probe(page);
+      return s.bucket < 0.01 || s.phase !== 'play';
+    });
+  }
+  for (let i = 0; i < 24; i++) await page.clock.fastForward(100);
+  await expect(page.getByTestId('tk-result')).toHaveAttribute('data-survived', '0');
+  await game.capture('lost');
+  await game.press(page.getByTestId('tk-retry'));
+  await game.press(begin);
+  await page.clock.fastForward(100);
+  const again = await probe(page);
+  expect(again.phase).toBe('play');
+  expect(again.towers.every(t => t.hp === 1 && !t.fallen)).toBe(true);
+  expect(again.bucket).toBe(0);
+  await expect(page.getByTestId('tk-result')).toHaveCount(0);
 });
