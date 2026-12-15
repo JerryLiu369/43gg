@@ -60,12 +60,14 @@ export const test = base.extend<{ game: Game; pauseAtTestId: string; webglCanvas
     const press = (target: Locator) => mobile ? target.tap() : target.click();
     const back = page.getByTestId('back-to-hub');
     // 先安装时钟，等 React 懒加载完成才暂停。旧用例仍走真实时间。
-    if (pauseAtTestId) await page.clock.install();
+    // 给慢机器预留一分钟加载时间，避免读完页面时间后下一条指令已错过暂停点。
+    const start = Date.now();
+    if (pauseAtTestId) await page.clock.install({ time: start - 60_000 });
     await page.goto('/?app=' + encodeURIComponent(id));
     await expect(back).toBeVisible();
     if (pauseAtTestId) {
       await expect(page.getByTestId(pauseAtTestId)).toBeVisible();
-      await page.clock.pauseAt(await page.evaluate(() => Date.now() + 1000));
+      await page.clock.pauseAt(start);
     }
     await use({
       mobile,
