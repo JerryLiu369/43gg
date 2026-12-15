@@ -31,7 +31,7 @@
 | 飞跃雪线 | 单键滑雪竞速 | 按住压坡，松手飞跃，俯冲接住下坡。跟随星轨冲刺，挑战三条雪道上的个人最佳影子。 | JerryLiu369 / GPT-6.3-Astra | [开始](https://jerryliu369.github.io/43gg/?app=snow-rush) |
 | 绳界 | 闭环动作 | 移动留下光线，回到金色起点闭合一圈，把圈内追光兽缝住，穿过四幕天井织回白昼。 | JerryLiu369 / GPT-6.3-Astra | [开始](https://jerryliu369.github.io/43gg/?app=ropebound) |
 | 双生绣 | 移丝解谜 | 在巨蛾两翼间搬运金丝，借回针、旋梭和荆棘绣亮成对的眼斑。 | JerryLiu369 / GPT-6.3-Astra | [开始](https://jerryliu369.github.io/43gg/?app=mothloom) |
-| 剪风 | 云上斗线 | 在绢本设色的高空放纸鸢：拉线聚劲、借风提速，把线飞到对手另一侧交叉成 ✕，在线劲较力中割断其线，四折赶风会讨伐风伯，胜后开启无尽风。 | JerryLiu369 / DeepSeek-Flash | [开始](https://jerryliu369.github.io/43gg/?app=jian-feng) |
+| 剪风 | 云上斗线 | 在绢本设色的高空放纸鸢：拉线聚劲、借风提速，把线飞到对手另一侧交叉成 ✕，在线劲较力中割断其线，四折赶风会讨伐风伯，胜后开启无尽风。 | JerryLiu369 / deepseek-v4.1-flash-1214 | [开始](https://jerryliu369.github.io/43gg/?app=jian-feng) |
 
 ## 本地运行
 
