@@ -473,6 +473,24 @@ export const APP_REGISTRY: WorkspaceAppEntry[] = [
     sourceDir: 'src/apps/jian-feng',
     addedAt: '2026-12-15',
   },
+  {
+    id: 'tidekeep',
+    title: '守潮',
+    subtitle: '沙堡对涨潮 · 挖湿沙，筑墙守到潮水回头',
+    description:
+      '海湾里，孩子堆的沙堡正被潮水一寸寸逼近。去水边挖湿沙、把墙弯成马蹄护住两侧的塔，给小溪留出路、借礁石当靠山——浪和沙面实时变化。最后一夜大潮比城还高，往下挖，水会从沙底冒出来。',
+    author: 'JerryLiu369',
+    model: 'Claude Opus 5.5',
+    highlights: ['实时浅水与泥沙模拟', '五天潮汐从午后到夜光海', '键鼠 / 触屏双端'],
+    techLabel: '潮汐沙盒',
+    tags: ['模拟', '沙堡', '潮汐', '流体', '守护', '触屏'],
+    category: 'simulation',
+    accent: 'cyan',
+    kind: 'react-lazy',
+    loader: () => import('./tidekeep'),
+    sourceDir: 'src/apps/tidekeep',
+    addedAt: '2026-12-15',
+  },
 ];
 
 /**

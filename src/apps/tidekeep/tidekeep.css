@@ -1,0 +1,932 @@
+/* 《守潮》游戏视口：海边手记的暖色玻璃面板，只作用于 .tk-root 之内 */
+.tk-root {
+  --tk-cream: #fff6e6;
+  --tk-ink: #2b1d14;
+  --tk-glass: rgba(28, 20, 14, 0.42);
+  --tk-glass-strong: rgba(28, 20, 14, 0.62);
+  --tk-line: rgba(255, 238, 210, 0.28);
+  --tk-coral: #ff6a4d;
+  --tk-sea: #57d0c4;
+  --tk-sun: #ffcf8a;
+  --tk-serif: 'Songti SC', 'STSong', 'Noto Serif SC', 'Source Han Serif SC', 'SimSun', serif;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  background: #1b1410;
+  color: var(--tk-cream);
+  font-family: system-ui, -apple-system, 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.tk-root * {
+  box-sizing: border-box;
+}
+
+.tk-canvas-host,
+.tk-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  touch-action: none;
+}
+
+.tk-root button {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.tk-root button:disabled {
+  cursor: default;
+}
+
+.tk-root button:focus-visible {
+  outline: 2px solid var(--tk-sun);
+  outline-offset: 2px;
+}
+
+.tk-fallback {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  gap: 6px;
+  font-size: 15px;
+  color: var(--tk-cream);
+}
+
+/* ———— 通用按钮与卡片 ———— */
+.tk-icon-btn {
+  width: 40px;
+  height: 40px;
+  display: inline-grid;
+  place-items: center;
+  border-radius: 12px;
+  border: 1px solid var(--tk-line);
+  background: var(--tk-glass);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  transition: background 0.15s, transform 0.15s;
+}
+
+.tk-icon-btn svg {
+  width: 20px;
+  height: 20px;
+}
+
+.tk-icon-btn:hover {
+  background: var(--tk-glass-strong);
+}
+
+.tk-icon-btn.is-on {
+  background: rgba(255, 207, 138, 0.9);
+  color: var(--tk-ink);
+}
+
+.tk-primary,
+.tk-ghost {
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: 999px;
+  font-weight: 600;
+  letter-spacing: 0.04em;
+  transition: transform 0.12s, background 0.15s;
+}
+
+.tk-primary {
+  border: none;
+  background: linear-gradient(180deg, #ffd9a0, #f4b066);
+  color: var(--tk-ink) !important;
+  box-shadow: 0 6px 18px rgba(80, 40, 10, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+.tk-primary:hover {
+  transform: translateY(-1px);
+}
+
+.tk-ghost {
+  border: 1px solid var(--tk-line);
+  background: rgba(255, 246, 230, 0.08);
+}
+
+.tk-ghost:hover {
+  background: rgba(255, 246, 230, 0.16);
+}
+
+.tk-small {
+  min-height: 30px;
+  padding: 0 12px;
+  font-size: 13px;
+}
+
+.tk-card {
+  pointer-events: auto;
+  width: min(440px, calc(100% - 32px));
+  padding: 26px 28px 22px;
+  border-radius: 22px;
+  background: linear-gradient(180deg, rgba(40, 28, 20, 0.78), rgba(28, 20, 14, 0.86));
+  border: 1px solid var(--tk-line);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.tk-card h2 {
+  margin: 2px 0 10px;
+  font-family: var(--tk-serif);
+  font-size: 40px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.tk-kicker {
+  margin: 0;
+  font-size: 13px;
+  letter-spacing: 0.2em;
+  color: var(--tk-sun);
+}
+
+.tk-story {
+  margin: 0 0 8px;
+  font-size: 16px;
+  line-height: 1.7;
+}
+
+.tk-tip {
+  margin: 0 0 18px;
+  padding: 10px 12px;
+  border-radius: 12px;
+  background: rgba(87, 208, 196, 0.12);
+  border: 1px solid rgba(87, 208, 196, 0.3);
+  font-size: 14px;
+  line-height: 1.6;
+  color: #d9fbf6;
+}
+
+.tk-card-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.tk-intro {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: radial-gradient(ellipse at center, rgba(10, 6, 4, 0.25), rgba(10, 6, 4, 0.55));
+}
+
+/* 开场卡片让出画面中央，先看清今天要守的城 */
+.tk-intro.is-brief {
+  place-items: center start;
+  padding-left: clamp(24px, 6vw, 96px);
+  background: linear-gradient(90deg, rgba(10, 6, 4, 0.55) 0%, rgba(10, 6, 4, 0.2) 45%, rgba(10, 6, 4, 0) 70%);
+  animation: tk-fade 0.35s ease-out;
+  z-index: 5;
+}
+
+@keyframes tk-fade {
+  from {
+    opacity: 0;
+  }
+}
+
+/* ———— 菜单 ———— */
+.tk-menu {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(180deg, rgba(20, 12, 8, 0.25) 0%, rgba(20, 12, 8, 0) 30%, rgba(20, 12, 8, 0) 55%, rgba(20, 12, 8, 0.55) 100%);
+}
+
+.tk-title {
+  position: absolute;
+  left: clamp(20px, 5vw, 64px);
+  top: clamp(18px, 6vh, 56px);
+  text-shadow: 0 2px 18px rgba(60, 30, 10, 0.55);
+}
+
+.tk-title h1 {
+  margin: 0;
+  font-family: var(--tk-serif);
+  font-size: clamp(54px, 7vw, 92px);
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  line-height: 1;
+}
+
+.tk-title p {
+  margin: 12px 0 0;
+  font-size: clamp(14px, 1.4vw, 17px);
+  letter-spacing: 0.12em;
+  opacity: 0.92;
+}
+
+.tk-menu-mute {
+  position: absolute;
+  right: 16px;
+  top: 14px;
+  pointer-events: auto;
+}
+
+.tk-days {
+  position: absolute;
+  left: 50%;
+  bottom: 96px;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 12px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  pointer-events: auto;
+}
+
+.tk-day {
+  position: relative;
+  width: 170px;
+  height: 172px;
+  padding: 0 14px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  border-radius: 18px;
+  border: 1px solid var(--tk-line);
+  background: var(--tk-glass);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  overflow: hidden;
+  transition: transform 0.18s, border-color 0.18s, background 0.18s;
+}
+
+.tk-day:not(:disabled):hover {
+  transform: translateY(-3px);
+}
+
+.tk-day.is-picked {
+  border-color: rgba(255, 220, 170, 0.9);
+  background: var(--tk-glass-strong);
+  transform: translateY(-6px);
+  box-shadow: 0 14px 30px rgba(0, 0, 0, 0.35);
+}
+
+.tk-day.is-locked {
+  opacity: 0.55;
+}
+
+.tk-day-sky {
+  display: block;
+  width: calc(100% + 28px);
+  margin: 0 -14px 10px;
+  height: 34px;
+  opacity: 0.85;
+}
+
+.tk-day-num {
+  font-size: 12px;
+  letter-spacing: 0.2em;
+  color: var(--tk-sun);
+}
+
+.tk-day-name {
+  margin-top: 2px;
+  font-family: var(--tk-serif);
+  font-size: 22px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.tk-day-name small {
+  font-family: system-ui, sans-serif;
+  font-size: 12px;
+  font-weight: 400;
+  opacity: 0.7;
+  letter-spacing: 0.1em;
+}
+
+.tk-day-lesson {
+  margin-top: 6px;
+  font-size: 13px;
+  line-height: 1.45;
+  opacity: 0.88;
+}
+
+.tk-day-stars {
+  margin-top: auto;
+  display: flex;
+  gap: 2px;
+  color: var(--tk-sun);
+}
+
+.tk-star {
+  width: 18px;
+  height: 18px;
+  opacity: 0.55;
+}
+
+.tk-star.on {
+  opacity: 1;
+  filter: drop-shadow(0 0 6px rgba(255, 190, 110, 0.6));
+}
+
+.tk-menu-go {
+  position: absolute;
+  left: 50%;
+  bottom: 28px;
+  transform: translateX(-50%);
+  pointer-events: auto;
+}
+
+.tk-menu-go .tk-primary {
+  min-width: 200px;
+  font-size: 17px;
+}
+
+/* ———— 游戏中 ———— */
+.tk-hud {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.tk-top {
+  position: absolute;
+  left: 16px;
+  right: 16px;
+  top: 14px;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.tk-tide {
+  width: 300px;
+  padding: 10px 14px 12px;
+  border-radius: 16px;
+  background: var(--tk-glass);
+  border: 1px solid var(--tk-line);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.tk-tide-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.tk-tide-day {
+  font-family: var(--tk-serif);
+  font-weight: 700;
+  font-size: 15px;
+  letter-spacing: 0.06em;
+}
+
+.tk-tide-left {
+  opacity: 0.85;
+  font-variant-numeric: tabular-nums;
+}
+
+.tk-tide-bar {
+  position: relative;
+  margin-top: 8px;
+  height: 8px;
+  border-radius: 999px;
+  background: rgba(255, 246, 230, 0.16);
+}
+
+.tk-tide-bar i {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #3aa9a6, var(--tk-sea));
+  transition: width 0.3s linear;
+}
+
+.tk-tide-bar svg {
+  position: absolute;
+  right: -6px;
+  top: -8px;
+  width: 22px;
+  height: 22px;
+  color: var(--tk-sun);
+}
+
+.tk-towers {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: flex-end;
+  gap: 6px;
+  padding: 8px 12px;
+  border-radius: 16px;
+  background: var(--tk-glass);
+  border: 1px solid var(--tk-line);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.tk-tower {
+  display: block;
+  width: 26px;
+  height: 32px;
+  color: #f3dcae;
+  transition: color 0.2s;
+}
+
+.tk-tower svg {
+  width: 100%;
+  height: 100%;
+}
+
+.tk-tower.is-hurt {
+  color: var(--tk-coral);
+  animation: tk-shake 0.3s linear infinite;
+}
+
+.tk-tower.is-fallen {
+  color: rgba(243, 220, 174, 0.45);
+}
+
+@keyframes tk-shake {
+  25% {
+    transform: translateX(-1.5px);
+  }
+  75% {
+    transform: translateX(1.5px);
+  }
+}
+
+.tk-buttons {
+  display: flex;
+  gap: 8px;
+  pointer-events: auto;
+}
+
+.tk-bigwave {
+  position: absolute;
+  left: 50%;
+  top: 70px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 7px 16px;
+  border-radius: 999px;
+  background: rgba(20, 60, 70, 0.6);
+  border: 1px solid rgba(120, 230, 220, 0.5);
+  color: #dffffb;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  animation: tk-pulse 0.9s ease-in-out infinite;
+}
+
+.tk-bigwave svg {
+  width: 20px;
+  height: 20px;
+}
+
+.tk-bigwave b {
+  font-variant-numeric: tabular-nums;
+  font-size: 18px;
+}
+
+@keyframes tk-pulse {
+  50% {
+    box-shadow: 0 0 0 6px rgba(120, 230, 220, 0.15);
+  }
+}
+
+.tk-alert {
+  position: absolute;
+  left: 50%;
+  top: 116px;
+  transform: translateX(-50%);
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(120, 30, 20, 0.6);
+  border: 1px solid rgba(255, 140, 110, 0.5);
+  font-size: 14px;
+  white-space: nowrap;
+  animation: tk-alert 2.6s ease-out forwards;
+}
+
+/* 大潮夜的转折提示：冷色，常驻到潮水再涨一阵 */
+.tk-seep {
+  position: absolute;
+  left: 16px;
+  top: 132px;
+  display: grid;
+  gap: 2px;
+  max-width: 300px;
+  padding: 8px 16px 9px;
+  border-radius: 14px;
+  background: rgba(14, 46, 72, 0.8);
+  border: 1px solid rgba(120, 220, 255, 0.6);
+  box-shadow: 0 0 24px rgba(90, 200, 255, 0.3);
+  animation: tk-seep-in 0.6s ease-out;
+}
+
+.tk-seep b {
+  font-size: 15px;
+  color: #bff0ff;
+}
+
+.tk-seep span {
+  font-size: 13px;
+  opacity: 0.9;
+}
+
+@keyframes tk-seep-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px) scale(0.96);
+  }
+}
+
+.tk-alert.is-info {
+  background: rgba(20, 40, 60, 0.6);
+  border-color: rgba(200, 230, 255, 0.4);
+  animation-duration: 3s;
+}
+
+@keyframes tk-alert {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -6px);
+  }
+  10%,
+  80% {
+    opacity: 1;
+    transform: translate(-50%, 0);
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.tk-tutorial {
+  position: absolute;
+  left: 50%;
+  bottom: 150px;
+  transform: translateX(-50%);
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: calc(100% - 24px);
+  padding: 10px 12px 10px 16px;
+  border-radius: 16px;
+  background: rgba(28, 20, 14, 0.7);
+  border: 1px solid rgba(255, 220, 170, 0.55);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+  pointer-events: auto;
+  animation: tk-fade 0.3s ease-out;
+}
+
+.tk-tutorial p {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.tk-tutorial-step {
+  flex: none;
+  font-size: 12px;
+  color: var(--tk-sun);
+  letter-spacing: 0.1em;
+}
+
+.tk-dock {
+  position: absolute;
+  left: 50%;
+  bottom: 16px;
+  transform: translateX(-50%);
+  display: grid;
+  grid-template-columns: auto auto;
+  align-items: center;
+  column-gap: 12px;
+  row-gap: 6px;
+  pointer-events: auto;
+}
+
+.tk-tools {
+  display: flex;
+  gap: 8px;
+  padding: 6px;
+  border-radius: 20px;
+  background: var(--tk-glass);
+  border: 1px solid var(--tk-line);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+}
+
+.tk-tool {
+  position: relative;
+  width: 64px;
+  height: 64px;
+  display: grid;
+  place-items: center;
+  align-content: center;
+  gap: 2px;
+  border-radius: 15px;
+  border: 1px solid transparent;
+  background: transparent;
+  transition: background 0.15s, transform 0.12s;
+}
+
+.tk-tool svg {
+  width: 28px;
+  height: 28px;
+}
+
+.tk-tool span {
+  font-size: 13px;
+  letter-spacing: 0.1em;
+}
+
+.tk-tool kbd {
+  position: absolute;
+  right: 5px;
+  top: 4px;
+  font-family: inherit;
+  font-size: 10px;
+  opacity: 0.6;
+}
+
+.tk-tool:hover {
+  background: rgba(255, 246, 230, 0.1);
+}
+
+.tk-tool.is-on {
+  background: linear-gradient(180deg, #ffe2b5, #f2b56e);
+  color: var(--tk-ink);
+}
+
+.tk-tool.is-hint {
+  border-color: var(--tk-sun);
+  animation: tk-pulse 0.9s ease-in-out infinite;
+}
+
+.tk-bucket {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  width: 64px;
+  padding: 8px 4px 6px;
+  border-radius: 18px;
+  background: var(--tk-glass);
+  border: 1px solid var(--tk-line);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  color: #ffd9a0;
+}
+
+.tk-bucket svg {
+  width: 40px;
+  height: 36px;
+}
+
+.tk-bucket span {
+  font-size: 11px;
+  color: var(--tk-cream);
+  letter-spacing: 0.08em;
+}
+
+.tk-keys {
+  grid-column: 1 / -1;
+  justify-self: center;
+  margin: 0;
+  padding: 3px 12px;
+  border-radius: 999px;
+  background: rgba(22, 14, 10, 0.5);
+  text-align: center;
+  font-size: 12px;
+  color: rgba(255, 244, 228, 0.86);
+}
+
+.tk-result-stars {
+  display: flex;
+  gap: 8px;
+  margin: 4px 0 12px;
+  color: var(--tk-sun);
+}
+
+.tk-result-stars .tk-star {
+  width: 36px;
+  height: 36px;
+}
+
+/* ———— 竖屏手机 ———— */
+@media (max-width: 640px) {
+  .tk-title {
+    top: 18px;
+  }
+
+  .tk-intro.is-brief {
+    place-items: end center;
+    padding: 0 0 18px;
+    background: linear-gradient(180deg, rgba(10, 6, 4, 0) 40%, rgba(10, 6, 4, 0.6) 100%);
+  }
+
+  .tk-title h1 {
+    font-size: 52px;
+  }
+
+  .tk-days {
+    left: 12px;
+    right: 12px;
+    bottom: 84px;
+    transform: none;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .tk-day {
+    width: 100%;
+    height: 56px;
+    padding: 0 12px 0 64px;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+    border-radius: 14px;
+  }
+
+  .tk-day.is-picked {
+    transform: none;
+  }
+
+  .tk-day:not(:disabled):hover {
+    transform: none;
+  }
+
+  .tk-day-sky {
+    position: absolute;
+    left: 0;
+    top: 0;
+    bottom: 0;
+    width: 52px;
+    height: auto;
+    margin: 0;
+  }
+
+  .tk-day-num {
+    position: absolute;
+    left: 6px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 40px;
+    text-align: center;
+    font-size: 11px;
+    letter-spacing: 0.05em;
+    color: #fff;
+    text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+  }
+
+  .tk-day-name {
+    margin: 0;
+    font-size: 18px;
+    flex-direction: column;
+    gap: 0;
+    min-width: 58px;
+  }
+
+  .tk-day-name small {
+    font-size: 11px;
+  }
+
+  .tk-day-lesson {
+    margin: 0;
+    flex: 1;
+    font-size: 12px;
+  }
+
+  .tk-day-stars {
+    margin: 0;
+  }
+
+  .tk-star {
+    width: 15px;
+    height: 15px;
+  }
+
+  .tk-menu-go {
+    left: 12px;
+    right: 12px;
+    bottom: 20px;
+    transform: none;
+  }
+
+  .tk-menu-go .tk-primary {
+    width: 100%;
+  }
+
+  .tk-top {
+    left: 8px;
+    right: 8px;
+    top: 8px;
+    flex-wrap: wrap;
+  }
+
+  .tk-tide {
+    flex: 1;
+    width: auto;
+    min-width: 0;
+    padding: 8px 12px 10px;
+  }
+
+  .tk-tide-head {
+    font-size: 12px;
+  }
+
+  .tk-tide-day {
+    font-size: 14px;
+  }
+
+  .tk-buttons {
+    gap: 6px;
+  }
+
+  .tk-icon-btn {
+    width: 38px;
+    height: 38px;
+  }
+
+  .tk-towers {
+    top: 64px;
+    padding: 5px 10px;
+  }
+
+  .tk-tower {
+    width: 20px;
+    height: 25px;
+  }
+
+  .tk-bigwave {
+    top: 112px;
+  }
+
+  .tk-seep {
+    left: 12px;
+    right: 12px;
+    top: 162px;
+    max-width: none;
+  }
+
+  .tk-alert {
+    top: 156px;
+  }
+
+  .tk-dock {
+    bottom: 14px;
+    column-gap: 8px;
+  }
+
+  .tk-tool {
+    width: 68px;
+    height: 64px;
+  }
+
+  .tk-tutorial {
+    bottom: 104px;
+    width: calc(100% - 24px);
+  }
+
+  .tk-tutorial p {
+    font-size: 14px;
+  }
+
+  .tk-card {
+    padding: 22px 20px 18px;
+  }
+
+  .tk-card h2 {
+    font-size: 32px;
+  }
+
+  .tk-card-actions {
+    justify-content: stretch;
+  }
+
+  .tk-card-actions button {
+    flex: 1;
+  }
+}
