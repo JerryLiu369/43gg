@@ -496,6 +496,23 @@ function summarizeBobaSoda(storage: StorageReader): string | null {
   return earned.length ? `已完成 ${earned.length} 单 · ${earned.reduce((a, b) => a + b, 0)} 星` : null;
 }
 
+function summarizeJianFeng(storage: StorageReader): string | null {
+  const meta = safeParseJson<{
+    bestScore?: unknown;
+    victories?: unknown;
+    bestEndlessWave?: unknown;
+  }>(storage.getItem('43gg.jian_feng.meta.v1'));
+  if (!meta) return null;
+  const num = (v: unknown) => (typeof v === 'number' && Number.isFinite(v) ? Math.max(0, Math.floor(v)) : 0);
+  const victories = num(meta.victories);
+  const bestScore = num(meta.bestScore);
+  const bestWave = num(meta.bestEndlessWave);
+  if (victories > 0) return `已胜 ${victories} 次 · 最高 ${bestScore} 分`;
+  if (bestWave > 0) return `无尽风第 ${bestWave} 阵 · 最高 ${bestScore} 分`;
+  if (bestScore > 0) return `最高 ${bestScore} 分 · 尚未收风`;
+  return null;
+}
+
 function summarizeSnowRush(storage: StorageReader): string | null {
   const save = safeParseJson<{ records?: unknown }>(storage.getItem('43gg.snow_rush.records.v1'));
   if (!Array.isArray(save?.records) || save.records.length !== 3) return null;
@@ -541,6 +558,7 @@ export function readHubSnapshot(
     ['core-vac', summarizeCoreVac(storage)],
     ['boba-soda', summarizeBobaSoda(storage)],
     ['snow-rush', summarizeSnowRush(storage)],
+    ['jian-feng', summarizeJianFeng(storage)],
   ];
 
   for (const [id, text] of summaries) {
