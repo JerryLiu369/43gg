@@ -520,6 +520,20 @@ function summarizeSnowRush(storage: StorageReader): string | null {
   return completed.length ? `已滑完 ${completed.length} / 3 条雪道` : null;
 }
 
+function summarizeTidekeep(storage: StorageReader): string | null {
+  const save = safeParseJson<{ v?: unknown; days?: unknown }>(storage.getItem('43gg.tidekeep.progress.v1'));
+  if (!save || save.v !== 1 || !save.days || typeof save.days !== 'object') return null;
+  let done = 0;
+  let stars = 0;
+  for (const id of ['d1', 'd2', 'd3', 'd4', 'd5']) {
+    const r = (save.days as Record<string, { done?: unknown; stars?: unknown } | undefined>)[id];
+    if (!r || typeof r !== 'object') continue;
+    if (r.done === true) done++;
+    if (typeof r.stars === 'number' && Number.isFinite(r.stars)) stars += Math.max(0, Math.min(3, Math.floor(r.stars)));
+  }
+  return done > 0 ? `守住 ${done} / 5 天 · ${stars} 星` : null;
+}
+
 export function readHubSnapshot(
   validAppIds: ReadonlyArray<string>,
   storage: StorageReader | null = getBrowserStorage(),
@@ -559,6 +573,7 @@ export function readHubSnapshot(
     ['boba-soda', summarizeBobaSoda(storage)],
     ['snow-rush', summarizeSnowRush(storage)],
     ['jian-feng', summarizeJianFeng(storage)],
+    ['tidekeep', summarizeTidekeep(storage)],
   ];
 
   for (const [id, text] of summaries) {
