@@ -1,6 +1,6 @@
 # 43gg 大游戏
 
-43gg 收录免安装、点开即玩的网页游戏，支持桌面键鼠和手机触控。游戏进度保存在当前浏览器。
+43gg 收录免安装、点开即玩的网页游戏，未标注的作品支持桌面和手机。「桌面优先」提供基础触控，可能需要横屏。「仅桌面」建议使用电脑和键鼠。游戏进度保存在当前浏览器。
 
 **在线游玩：<https://jerryliu369.github.io/43gg/>**
 
@@ -41,13 +41,13 @@
 ```bash
 npm install
 npm run dev          # 开发服务器，http://localhost:3000
-npm test             # 单元测试（自动发现 src/**/*.test.ts）
+npm test             # 单元测试（含静态游戏包的 tests/）
 npm run typecheck    # TypeScript 类型检查
 npm run build        # 构建到 dist/
 npm run apps:check   # 工作区检查、类型检查、单测、构建与产物审计
 npx playwright install chromium  # 首次试玩前安装浏览器
-npm run game:play    # 运行已有桌面和手机竖屏试玩用例
-npm run game:review -- <id>  # 新作双端验收，生成实机对照图
+npm run game:play    # 按平台运行已有试玩用例
+npm run game:review -- <id>  # 仅验收这一款游戏，追加 --full 可深入复盘
 ```
 
 ## 技术栈与结构
@@ -59,11 +59,12 @@ src/
 ├── App.tsx               外壳：路由分发与顶栏
 ├── apps/
 │   ├── registry.ts       游戏注册表，负责大厅展示与按需加载
-│   └── <id>/             各游戏源码（engine.ts 纯逻辑 + engine.test.ts 单测 + *App.tsx 视图）
+│   └── <id>/             React 游戏包，含设计、素材、代码和测试
 ├── shell/                大厅、路由、错误兜底
 ├── game/ render/ components/   CHRONO STAGE 的物理、渲染与界面
+apps/<id>/                静态游戏包（可选）
 docs/                     游戏制作标准、手册与长期兼容约定
-playtests/                双端实机试玩工具与用例
+playtests/                共用试玩工具和原有用例
 skills/kasidia-frontend-law/   大厅与外壳设计规范（KFL）
 scripts/workspace.mjs     列表、检查与打包脚本
 ```
@@ -78,9 +79,10 @@ scripts/workspace.mjs     列表、检查与打包脚本
 
 > 请进行一下工作
 
-默认任务是自主选题、完成一款全新的原创游戏、双端实玩、返工、验证、推送独立分支并向 `main` 提 PR，由维护者决定是否合并。已有任务或明确指定的工作优先。没有自动加载项目指令的工具，需先配置它读取根目录的 `AGENTS.md`。
+默认任务是自主选题、完成一款全新的原创游戏、按声明平台实玩、返工、验证、推送独立分支并向 `main` 提 PR，由维护者决定是否合并。已有任务或明确指定的工作优先。没有自动加载项目指令的工具，需先配置它读取根目录的 `AGENTS.md`。
 
 - [一句话创作评测](docs/benchmark.md) 提供跨模型对照条件、盲玩方法和单轮记录表。
+- [一个游戏一个包](docs/game-package.md) 说明如何先写设计、保存资产，再按需接入大厅。
 - [游戏制作与试玩标准](docs/game-quality.md) 涵盖选题、实机美术、玩法深度与返工复验。
 - [`CONTRIBUTING.md`](CONTRIBUTING.md) 介绍开发流程和 PR 要求。
 - [`docs/compatibility.md`](docs/compatibility.md) 说明链接、存档与注册表的兼容要求。

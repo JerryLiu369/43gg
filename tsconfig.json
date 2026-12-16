@@ -28,6 +28,8 @@
     "node_modules",
     "dist",
     "build",
-    "skills"
+    "skills",
+    "src/apps/*/design",
+    "apps/*/design"
   ]
 }

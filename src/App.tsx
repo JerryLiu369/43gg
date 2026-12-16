@@ -1,5 +1,5 @@
 import React, { Suspense, useCallback, useEffect, useMemo, useState } from 'react';
-import { ArrowLeft, RotateCw } from 'lucide-react';
+import { ArrowLeft, Play, RotateCw } from 'lucide-react';
 import { APP_ID_ALIASES, APP_REGISTRY, WorkspaceAppEntry, getAppById } from './apps/registry.ts';
 import { AppErrorBoundary } from './shell/AppErrorBoundary.tsx';
 import { withChunkRecovery } from './shell/chunkRecovery.ts';
@@ -69,6 +69,24 @@ const AppLoadingView: React.FC<{ title: string }> = ({ title }) => (
   </div>
 );
 
+function DesktopEntry({ children }: { children: React.ReactNode }) {
+  const [showHint, setShowHint] = useState(() => window.matchMedia('(pointer: coarse)').matches);
+  if (!showHint) return children;
+  return (
+    <div className="h-full flex flex-col items-center justify-center gap-4 px-6 text-center">
+      <h1 className="text-xl font-bold">这款游戏仅支持桌面操作</h1>
+      <p className="text-sm text-[#57534E]">建议使用电脑和键鼠，触屏可能无法完成操作。</p>
+      <button
+        type="button"
+        onClick={() => setShowHint(false)}
+        className="inline-flex items-center gap-2 rounded-md border border-[#1C1917] bg-[#1C1917] px-4 py-2.5 text-sm text-white hover:bg-[#57534E] focus-visible:border-[#C2410C] cursor-pointer"
+      >
+        <Play aria-hidden="true" className="size-4" /> 继续进入
+      </button>
+    </div>
+  );
+}
+
 export default function App() {
   const [activeAppId, setActiveAppId] = useState<string | null>(() =>
     readActiveAppIdFromWindow(),
@@ -117,6 +135,7 @@ export default function App() {
     return <HomeHub apps={APP_REGISTRY} onLaunchApp={handleLaunchApp} />;
   }
 
+  const Entry = activeApp.platform === 'desktop-only' ? DesktopEntry : React.Fragment;
   const LazyComponent =
     activeApp.kind === 'react-lazy' ? getLazyAppComponent(activeApp) : null;
 
@@ -159,24 +178,26 @@ export default function App() {
 
       {/* Isolated App Viewport */}
       <div className="flex-1 relative min-h-0 w-full overflow-hidden">
-        <AppErrorBoundary
-          key={`${activeApp.id}::${reloadToken}`}
-          appTitle={activeApp.title}
-          onBackToHub={handleBackToHub}
-        >
-          {activeApp.kind === 'react-lazy' && LazyComponent && (
-            <Suspense fallback={<AppLoadingView title={activeApp.title} />}>
-              <LazyComponent key={`${activeApp.id}::${reloadToken}`} />
-            </Suspense>
-          )}
-          {activeApp.kind === 'iframe' && iframeUrl && (
-            <IframeAppHost
-              title={activeApp.title}
-              src={iframeUrl}
-              reloadToken={reloadToken}
-            />
-          )}
-        </AppErrorBoundary>
+        <Entry key={activeApp.id}>
+          <AppErrorBoundary
+            key={`${activeApp.id}::${reloadToken}`}
+            appTitle={activeApp.title}
+            onBackToHub={handleBackToHub}
+          >
+            {activeApp.kind === 'react-lazy' && LazyComponent && (
+              <Suspense fallback={<AppLoadingView title={activeApp.title} />}>
+                <LazyComponent key={`${activeApp.id}::${reloadToken}`} />
+              </Suspense>
+            )}
+            {activeApp.kind === 'iframe' && iframeUrl && (
+              <IframeAppHost
+                title={activeApp.title}
+                src={iframeUrl}
+                reloadToken={reloadToken}
+              />
+            )}
+          </AppErrorBoundary>
+        </Entry>
       </div>
     </div>
   );

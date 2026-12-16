@@ -38,18 +38,19 @@ const SKIP_COPY_NAMES = new Set([
 
 function isBlockedFileName(name: string): boolean {
   if (name.startsWith('.env')) return true;
-  if (name.endsWith('.md')) return true;
+  if (name.endsWith('.md') || name.endsWith('.ts')) return true;
   return SKIP_COPY_NAMES.has(name);
 }
 
-function copyDirFiltered(srcDir: string, destDir: string): void {
+function copyDirFiltered(srcDir: string, destDir: string, packageRoot = true): void {
   fs.mkdirSync(destDir, {recursive: true});
   for (const entry of fs.readdirSync(srcDir, {withFileTypes: true})) {
     if (isBlockedFileName(entry.name)) continue;
+    if (packageRoot && ['design', 'tests'].includes(entry.name)) continue;
     const srcPath = path.join(srcDir, entry.name);
     const destPath = path.join(destDir, entry.name);
     if (entry.isDirectory()) {
-      copyDirFiltered(srcPath, destPath);
+      copyDirFiltered(srcPath, destPath, false);
     } else if (entry.isFile()) {
       fs.copyFileSync(srcPath, destPath);
     }
@@ -73,6 +74,12 @@ function serveStaticAppRequest(
 
   const rel = pathname.replace(/^\/+/, '');
   if (!rel) {
+    next();
+    return;
+  }
+
+  // 静态包的注册入口和进度读取器由 Vite 编译，不能当作 iframe 的原始文件返回。
+  if (rel.endsWith('.ts')) {
     next();
     return;
   }

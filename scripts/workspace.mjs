@@ -70,6 +70,7 @@ function discoverApps() {
       .sort((a, b) => a.name.localeCompare(b.name));
 
     for (const entry of entries) {
+      if (fs.readdirSync(path.join(SRC_APPS_DIR, entry.name)).every(name => name === 'design')) continue;
       projects.push({
         slug: entry.name,
         dir: `src/apps/${entry.name}`,
@@ -93,6 +94,7 @@ function discoverApps() {
       const pkg = readJsonIfExists(path.join(absDir, 'package.json'));
       const meta = readJsonIfExists(path.join(absDir, 'metadata.json'));
       const hasIndex = fs.existsSync(path.join(absDir, 'index.html'));
+      if (!hasIndex && !pkg && fs.existsSync(path.join(absDir, 'design'))) continue;
       const title = meta?.name || extractHtmlTitle(path.join(absDir, 'index.html')) || pkg?.name || entry.name;
       const type = pkg ? (pkg.scripts?.build ? 'vite/node-pkg' : 'node-pkg') : (hasIndex ? 'static-html-iframe' : 'unknown');
       const runCmd = pkg?.scripts?.dev
@@ -276,7 +278,7 @@ function cmdCheck(argv) {
   console.log('   OK: tsc --noEmit passed');
 
   // Discover every *.test.ts under src/ so new games are picked up without editing this list.
-  runBin(process.execPath, ['--test', 'src/**/*.test.ts'], ROOT_DIR);
+  runBin(process.execPath, ['--test', 'src/**/*.test.ts', 'apps/*/tests/*.test.ts'], ROOT_DIR);
   console.log('   OK: unit tests passed (src/**/*.test.ts)');
 
   if (!skipBuild) {
@@ -299,7 +301,9 @@ function cmdCheck(argv) {
       checkStaticHtmlAssets(htmlPath);
       console.log(`   OK: ${p.dir}/index.html asset references resolved`);
     }
-    const jsFiles = walkFiles(p.absDir, (f) => f.endsWith('.js') || f.endsWith('.mjs'));
+    const jsFiles = walkFiles(p.absDir, (f) =>
+      !['design', 'tests'].includes(path.relative(p.absDir, f).split(path.sep)[0]) &&
+      (f.endsWith('.js') || f.endsWith('.mjs')));
     for (const jsFile of jsFiles) {
       execFileSync(process.execPath, ['--check', jsFile], { cwd: p.absDir, stdio: 'pipe' });
     }

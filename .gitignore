@@ -14,3 +14,7 @@ coverage/
 
 # Playwright 本地实机截图与调试轨迹
 /test-results/
+
+# 仅供本机迭代的草稿和大型设计源文件
+/src/apps/*/design/local/
+/apps/*/design/local/

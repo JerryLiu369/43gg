@@ -10,7 +10,7 @@
     "clean": "rm -rf dist server.js",
     "lint": "tsc --noEmit",
     "typecheck": "tsc --noEmit",
-    "test": "node --test \"src/**/*.test.ts\"",
+    "test": "node --test \"src/**/*.test.ts\" \"apps/*/tests/*.test.ts\"",
     "game:play": "playwright test",
     "game:review": "node scripts/review.ts",
     "apps:list": "node scripts/workspace.mjs list",

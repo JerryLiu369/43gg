@@ -1,4 +1,6 @@
 @import "tailwindcss";
+@source not "./apps/*/design";
+@source not "../apps/*/design";
 
 @layer base {
   :root {

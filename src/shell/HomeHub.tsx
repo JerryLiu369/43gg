@@ -3,6 +3,7 @@ import { ArrowUpRight, LayoutGrid, List, Play, Search, X } from 'lucide-react';
 import {
   APP_CATEGORY_LABELS,
   APP_CATEGORY_ORDER,
+  PLATFORM_LABELS,
   filterWorkspaceApps,
   type AppCategory,
   type WorkspaceAppEntry,
@@ -17,6 +18,11 @@ import {
 } from './catalogOrder.ts';
 import { readHubSnapshot } from './hubProgress.ts';
 import { CONTRIBUTING_URL, REPO_URL } from './site.ts';
+
+function PlatformLabel({ platform }: Pick<WorkspaceAppEntry, 'platform'>) {
+  if (!platform || platform === 'universal') return null;
+  return <span className="shrink-0 text-xs font-medium text-[#C2410C]">{PLATFORM_LABELS[platform]}</span>;
+}
 
 interface HomeHubProps {
   apps: ReadonlyArray<WorkspaceAppEntry>;
@@ -136,6 +142,9 @@ const ProceduralCoverGraphic: React.FC<{ app: WorkspaceAppEntry }> = ({ app }) =
 };
 
 const AppCoverGraphic: React.FC<{ app: WorkspaceAppEntry }> = ({ app }) => {
+  if (app.coverUrl) {
+    return <img src={app.coverUrl} alt="" loading="lazy" className="w-full h-full object-contain" />;
+  }
   if (app.id === 'core-vac') {
     return (
       <svg viewBox="0 0 320 180" className="w-full h-full group-hover:scale-[1.02] transition-transform duration-200 ease-out" fill="none" aria-hidden="true">
@@ -1164,7 +1173,7 @@ export const HomeHub: React.FC<HomeHubProps> = ({ apps, onLaunchApp }) => {
                 免安装点开即玩的独立大游戏大厅
               </h1>
               <p className="mt-1.5 text-xs sm:text-sm leading-relaxed text-[#57534E]">
-                桌面和手机都能玩，进度自动保存在本地浏览器。也欢迎
+                进度保存在当前浏览器。也欢迎
                 <a
                   href={CONTRIBUTING_URL}
                   target="_blank"
@@ -1368,6 +1377,7 @@ export const HomeHub: React.FC<HomeHubProps> = ({ apps, onLaunchApp }) => {
                             <span aria-hidden="true" className="shrink-0">
                               ·
                             </span>
+                            <PlatformLabel platform={app.platform} />
                             <span className="truncate">{app.subtitle}</span>
                           </div>
 
@@ -1447,6 +1457,7 @@ export const HomeHub: React.FC<HomeHubProps> = ({ apps, onLaunchApp }) => {
                           <h2 className="text-sm sm:text-base font-bold text-[#1C1917] group-hover:text-[#C2410C] transition-colors truncate">
                             {app.title}
                           </h2>
+                          <PlatformLabel platform={app.platform} />
                           <span className="text-xs text-[#78716C] shrink-0">
                             · {app.techLabel}
                           </span>
