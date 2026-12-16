@@ -1,4 +1,5 @@
 import type { ComponentType } from 'react';
+import zheGui from './zhe-gui/entry.ts';
 
 export type AppRuntimeKind = 'react-lazy' | 'iframe';
 
@@ -502,6 +503,7 @@ export const APP_REGISTRY: WorkspaceAppEntry[] = [
     sourceDir: 'src/apps/tidekeep',
     addedAt: '2026-12-15',
   },
+  zheGui,
 ];
 
 /**
