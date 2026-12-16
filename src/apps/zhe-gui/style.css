@@ -1,0 +1,626 @@
+.zg {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  isolation: isolate;
+  font-family: 'Songti SC', 'Noto Serif CJK SC', SimSun, serif;
+  background: #091322;
+  color: #f4d59c;
+  user-select: none;
+  line-height: 1.35;
+  --jade: #bdebd4;
+  --thin: linear-gradient(90deg, transparent, #bb9558, transparent);
+}
+.zg * {
+  box-sizing: border-box;
+}
+.zg-canvas,
+.zg-fx,
+.zg-shade,
+.zg-palace,
+.zg-end {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.zg-canvas {
+  touch-action: none;
+  cursor: none;
+}
+.zg button {
+  font: inherit;
+  color: inherit;
+  border: 0;
+  padding: 0;
+  background: none;
+  cursor: pointer;
+  text-shadow: inherit;
+  touch-action: manipulation;
+}
+.zg button:focus-visible {
+  outline: 2px solid var(--jade);
+  outline-offset: 5px;
+}
+.zg-fx,
+.zg-score,
+.zg-heart,
+.zg-timer,
+.zg-combo,
+.zg-hint,
+.zg-income {
+  pointer-events: none;
+}
+.zg-score,
+.zg-heart,
+.zg-timer,
+.zg-combo,
+.zg-hint,
+.zg-income,
+.zg-summary,
+.zg-seals {
+  position: absolute;
+  text-shadow:
+    0 1px 5px #020712,
+    0 0 16px #040714;
+  z-index: 2;
+}
+.zg-score {
+  top: 5%;
+  left: 4%;
+  display: grid;
+  min-width: 13%;
+  font-size: 15px;
+  letter-spacing: 0.12em;
+}
+.zg-score strong {
+  font-size: clamp(30px, 4vw, 67px);
+  line-height: 1.18;
+  font-weight: 500;
+  letter-spacing: 0;
+  transform-origin: left center;
+}
+.zg-score:after,
+.zg-hint:after,
+.zg-heart i {
+  content: '';
+  height: 1px;
+  background: var(--thin);
+  display: block;
+  margin-top: 8px;
+}
+.zg-score:after {
+  background: linear-gradient(90deg, #d3ac69, transparent);
+}
+.zg-heart {
+  top: 5.5%;
+  left: 50%;
+  width: clamp(225px, 28vw, 480px);
+  text-align: center;
+  transform: translateX(-50%);
+  letter-spacing: 0.13em;
+  font-size: 17px;
+}
+.zg-heart i {
+  height: 4px;
+  background: #322e32;
+  outline: 1px solid #a989515c;
+  outline-offset: 3px;
+  transform: skewX(-32deg);
+  margin-top: 14px;
+}
+.zg-heart b {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, #ab713a, #ffe5a5 92%, #fff9db);
+  box-shadow: 0 0 11px #ebb95788;
+  transform-origin: left;
+}
+.zg-timer {
+  transform: translate(-50%, -50%);
+  font-weight: 600;
+  font-size: clamp(14px, 1.5vw, 21px);
+  color: #fff7d2;
+  text-shadow:
+    0 1px 3px #160e06,
+    0 0 6px #311d04,
+    0 0 9px #311d04;
+  white-space: nowrap;
+}
+.zg-combo {
+  top: 44%;
+  right: 5%;
+  font-family: STKaiti, KaiTi, serif;
+  font-size: clamp(33px, 4vw, 70px);
+  color: #f9dda8;
+  animation: zg-pop 0.22s ease-out;
+}
+.zg-combo[data-tier='1'] {
+  color: #a4fbdd;
+  font-size: 5vw;
+}
+.zg-combo[data-tier='2'] {
+  color: #ffb16c;
+  font-size: 6vw;
+}
+.zg-combo[data-tier='3'] {
+  color: #fff3b2;
+  font-size: 7vw;
+  text-shadow:
+    0 0 15px #f2802b,
+    0 0 36px #d05111;
+}
+.zg-hint,
+.zg-income {
+  left: 50%;
+  bottom: 2.6%;
+  transform: translateX(-50%);
+  padding: 8px 36px;
+  white-space: nowrap;
+  letter-spacing: 0.22em;
+  font-size: clamp(16px, 1.45vw, 22px);
+  background: linear-gradient(90deg, transparent, #081325ca 20%, #081325ca 80%, transparent);
+}
+.zg-income {
+  bottom: 10%;
+  color: var(--jade);
+  letter-spacing: 0.08em;
+  z-index: 5;
+}
+.zg-seals {
+  right: 3%;
+  top: 5%;
+  display: flex;
+  gap: 10px;
+}
+.zg-seals button {
+  font-size: 13px;
+  color: #ffca95;
+  background: #602520cc;
+  width: 37px;
+  height: 37px;
+  box-shadow:
+    inset 0 0 0 1px #ca6748,
+    inset 0 0 0 3px #5e2921,
+    inset 0 0 0 4px #a6523d;
+  transform: rotate(-3deg);
+}
+.zg-seals button + button {
+  transform: rotate(3deg);
+}
+.zg-seals button:hover {
+  filter: brightness(1.32);
+}
+.zg-shade {
+  background:
+    radial-gradient(ellipse, #06121ceb, #040d1ac7),
+    url('./assets/art/paper.webp') center/cover;
+  opacity: 0.91;
+  animation: zg-in 0.44s ease-out;
+}
+.zg-summary {
+  left: 50%;
+  top: 16%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 1.6em;
+  transform: translate(-50%, -50%);
+  white-space: nowrap;
+  font-size: clamp(14px, 1.2vw, 20px);
+  color: #c9b999;
+  transition:
+    top 0.42s,
+    font-size 0.42s;
+}
+.zg-summary b {
+  color: #ffdda3;
+  font-weight: 600;
+}
+.zg[data-mode='summary'] .zg-summary {
+  top: 47%;
+  font-size: clamp(17px, 2vw, 34px);
+}
+.zg-palace {
+  display: grid;
+  justify-items: center;
+  grid-template-rows: 21% 56% 9% 14%;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  animation: zg-in 0.38s ease-out;
+}
+.zg-palace h2 {
+  align-self: start;
+  margin: 3vh 0 0;
+  font-size: clamp(24px, 4.6vh, 48px);
+  font-weight: 500;
+  letter-spacing: 0.36em;
+  text-indent: 0.36em;
+}
+.zg-palace:before,
+.zg-palace:after {
+  content: '';
+  position: absolute;
+  top: 49%;
+  left: 50%;
+  width: min(51vh, 74vw);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  border: 1px solid #d1a95832;
+  box-shadow:
+    0 0 0 7px #11243388,
+    0 0 0 8px #d1a95828,
+    0 0 0 23px #11243344,
+    0 0 0 24px #d1a95819;
+  pointer-events: none;
+}
+.zg-palace:after {
+  width: min(40vh, 60vw);
+  border: 1px dashed #bf9e5a38;
+  box-shadow: none;
+}
+.zg-map {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
+  grid-template-rows: repeat(var(--rows), 1fr);
+  place-items: center;
+  width: calc(var(--cols) * min(13.7vw, 18vh));
+  height: calc(var(--rows) * 13.8vh);
+  max-height: 100%;
+}
+.zg-map svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+.zg-map line {
+  stroke: #cfa75e;
+  stroke-width: 1.4;
+  stroke-dasharray: 100;
+  animation: zg-line 0.41s ease-out;
+}
+.zg-map button {
+  position: relative;
+  display: grid;
+  place-content: center;
+  gap: 0.12em;
+  min-width: 0;
+  width: min(92%, 12.3vh);
+  height: min(90%, 12vh);
+  border: 1px solid #677971;
+  outline: 1px solid #6472698c;
+  outline-offset: -5px;
+  border-radius: 7% 2% 7% 3%;
+  background: linear-gradient(135deg, #203b3a, #0c2229 70%, #263c38);
+  color: #9dafaa;
+  font-size: clamp(13px, 1.95vh, 20px);
+  animation: zg-grow 0.36s backwards;
+}
+.zg-map strong {
+  font-weight: 600;
+  letter-spacing: 0.08em;
+}
+.zg-map small {
+  font-size: 0.72em;
+}
+.zg-map span {
+  font-size: 0.85em;
+}
+.zg-price::before {
+  content: '';
+  display: inline-block;
+  background: url('./assets/art/floret.webp') center / contain no-repeat;
+  height: 1.18em;
+  width: 1.18em;
+  vertical-align: -0.22em;
+  margin-right: 0.25em;
+}
+.zg-map button[data-ready='false'] {
+  background: #0a1924;
+  border-color: #46525a;
+  outline-color: #34424b;
+  color: #859198;
+}
+.zg-map button[data-ready='false'] .zg-price::before {
+  filter: grayscale(0.8) brightness(0.6);
+}
+.zg-map button[data-ready='true'] {
+  color: #fff3c2;
+  border-color: #edc578;
+  outline-color: #d3ad69;
+  background: radial-gradient(ellipse at 50% 0, #af7f37, #225550 57%, #123137);
+  animation:
+    zg-grow 0.36s backwards,
+    zg-breathe 1.9s infinite alternate;
+}
+.zg-map button[data-selected='true'] {
+  outline-color: #c7ffe4;
+  outline-width: 2px;
+}
+.zg-map button:hover {
+  filter: brightness(1.22);
+}
+.zg-palace p {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.2em 1em;
+  margin: 0;
+  text-align: center;
+  color: #dac7a1;
+  font-size: clamp(14px, 2vh, 19px);
+}
+.zg-palace b {
+  color: var(--jade);
+  white-space: nowrap;
+}
+.zg button.zg-next,
+.zg-end button {
+  background: linear-gradient(90deg, transparent, #6d2d23a8 13%, #863825d9 50%, #6d2d23a8 87%, transparent);
+  border-block: 1px solid #cda465;
+  padding: 0.55em 3em;
+  color: #ffe3a7;
+  font-size: clamp(18px, 2.65vh, 28px);
+  letter-spacing: 0.14em;
+}
+.zg-next small {
+  letter-spacing: 0;
+  font-size: 0.66em;
+}
+.zg button.zg-next:hover {
+  filter: brightness(1.29);
+}
+.zg-sparks,
+.zg-sparks i {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  pointer-events: none;
+}
+.zg-sparks i:after {
+  content: '';
+  display: block;
+  width: 3px;
+  height: 10px;
+  background: #ffed9b;
+  box-shadow: 0 0 8px #ffba46;
+  animation: zg-spark 0.54s ease-out forwards;
+}
+.zg-end {
+  color: #fff0c4;
+  text-shadow:
+    0 2px 5px #041326,
+    0 0 17px #050f20;
+  background: radial-gradient(ellipse 32% 28%, #051123bb 20%, transparent);
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  text-align: center;
+  gap: 16px;
+}
+.zg-end p {
+  margin: 0 0 10px;
+  font-size: clamp(16px, 1.45vw, 22px);
+  letter-spacing: 0.12em;
+}
+.zg-end h1 {
+  margin: 0;
+  font-size: min(10vw, 108px);
+  letter-spacing: 0.32em;
+  text-indent: 0.32em;
+  font-weight: 500;
+}
+.zg[data-mode='ending'] .zg-shade {
+  background: radial-gradient(ellipse 50% 40%, #031022ef 30%, #04102118);
+}
+@keyframes zg-in {
+  from {
+    opacity: 0;
+  }
+}
+@keyframes zg-grow {
+  from {
+    opacity: 0;
+    transform: scale(0.25);
+  }
+  75% {
+    transform: scale(1.1);
+  }
+}
+@keyframes zg-pop {
+  from {
+    opacity: 0.7;
+    transform: scale(1.42) rotate(-4deg);
+  }
+}
+@keyframes zg-spark {
+  to {
+    transform: translateY(-89px);
+    opacity: 0;
+  }
+}
+@keyframes zg-line {
+  from {
+    stroke-dashoffset: 100;
+  }
+}
+@keyframes zg-breathe {
+  from {
+    box-shadow:
+      inset 0 0 14px #ce994066,
+      0 0 8px #efbf5955;
+  }
+  to {
+    box-shadow:
+      inset 0 0 26px #e6b65499,
+      0 0 23px #efbf59a6;
+    text-shadow: 0 0 9px #f7c968;
+  }
+}
+@media (max-width: 700px) {
+  .zg-score {
+    top: 2%;
+    font-size: 12px;
+  }
+  .zg-score strong {
+    font-size: clamp(21px, 6vw, 33px);
+  }
+  .zg-seals {
+    top: 2%;
+    gap: 5px;
+  }
+  .zg-seals button {
+    width: 31px;
+    height: 31px;
+    font-size: 11px;
+  }
+  .zg-heart {
+    top: 3%;
+    width: 36%;
+    font-size: 13px;
+    letter-spacing: 0;
+  }
+  .zg-combo,
+  .zg-combo[data-tier] {
+    top: 16%;
+    right: auto;
+    left: 6%;
+    font-size: 8vw;
+  }
+  .zg-combo[data-tier='1'] {
+    font-size: 9vw;
+  }
+  .zg-combo[data-tier='2'] {
+    font-size: 10vw;
+  }
+  .zg-combo[data-tier='3'] {
+    font-size: 11vw;
+  }
+  .zg-summary,
+  .zg[data-mode='summary'] .zg-summary {
+    width: 95%;
+    font-size: 13px;
+    flex-wrap: wrap;
+    gap: 4px 15px;
+  }
+  .zg-palace h2 {
+    margin-top: 3vh;
+    font-size: 23px;
+  }
+  .zg-palace p {
+    padding-inline: 8px;
+    font-size: 13px;
+  }
+  .zg-map {
+    width: min(99%, calc(var(--cols) * min(20vw, 16vh)));
+    max-width: 99%;
+    height: calc(var(--rows) * 12vh);
+  }
+  .zg-map button {
+    font-size: 13px;
+    outline-offset: -3px;
+    width: 95%;
+    height: min(79%, 82px);
+  }
+  .zg-map strong {
+    letter-spacing: 0;
+  }
+  .zg-map small {
+    font-size: 11px;
+  }
+  .zg-map span {
+    font-size: 11px;
+  }
+  .zg-hint {
+    letter-spacing: 0.08em;
+  }
+}
+@media (max-height: 520px) {
+  .zg-map button {
+    font-size: 12px;
+    gap: 0;
+  }
+  .zg-map small {
+    line-height: 1;
+  }
+  .zg-palace h2 {
+    margin-top: 1vh;
+    font-size: 19px;
+  }
+  .zg-summary {
+    font-size: 12px;
+  }
+  .zg button.zg-next {
+    padding: 0.28em 2em;
+  }
+}
+.zg-palace h2:before,
+.zg-palace h2:after {
+  content: '';
+  display: inline-block;
+  width: clamp(22px, 6vw, 120px);
+  height: 1px;
+  background: var(--thin);
+  vertical-align: middle;
+  margin: 0 0.24em;
+}
+.zg-palace:before {
+  background: repeating-conic-gradient(#d8ba735c 0deg 0.4deg, transparent 0.4deg 6deg);
+  mask: radial-gradient(closest-side, transparent 93%, #000 94% 97%, transparent 98%);
+}
+.zg-map button:before,
+.zg-map button:after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  height: 0.34em;
+  width: 0.34em;
+  background: #867955;
+  transform: rotate(45deg);
+}
+.zg-map button:before {
+  left: 1px;
+}
+.zg-map button:after {
+  right: 1px;
+}
+.zg-map button[data-ready='true']:before,
+.zg-map button[data-ready='true']:after {
+  background: #ffdc89;
+  box-shadow: 0 0 6px #e6b45e;
+}
+.zg[data-mode='shop'] .zg-income {
+  top: 11%;
+  bottom: auto;
+  left: auto;
+  right: 5%;
+  max-width: 24%;
+  margin: 0;
+  padding: 0;
+  transform: none;
+  font-size: 14px;
+}
+@media (max-width: 700px) {
+  .zg-palace h2:before,
+  .zg-palace h2:after {
+    display: none;
+  }
+  .zg[data-mode='shop'] .zg-income {
+    top: 9%;
+    right: 0;
+    max-width: none;
+    width: 100%;
+    text-align: center;
+    font-size: 12px;
+  }
+  .zg-map button:before,
+  .zg-map button:after {
+    display: none;
+  }
+}

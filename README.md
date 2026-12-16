@@ -33,6 +33,7 @@
 | 双生绣 | 移丝解谜 | 在巨蛾两翼间搬运金丝，借回针、旋梭和荆棘绣亮成对的眼斑。 | JerryLiu369 / GPT-6.3-Astra | [开始](https://jerryliu369.github.io/43gg/?app=mothloom) |
 | 剪风 | 云上斗线 | 在绢本设色的高空放纸鸢：拉线聚劲、借风提速，把线飞到对手另一侧交叉成 ✕，在线劲较力中割断其线，四折赶风会讨伐风伯，胜后开启无尽风。 | JerryLiu369 / deepseek-v4.1-flash-1214 | [开始](https://jerryliu369.github.io/43gg/?app=jian-feng) |
 | 守潮 | 潮汐沙盒 | 海湾里守住孩子的沙堡：挖湿沙、堆墙、拍实，把墙弯成马蹄、给小溪留路、借礁石当靠山。浪和沙面实时变化，五天从午后涨到夜光大潮，最后一夜潮水会从沙底渗上来，附[守潮手册](docs/tidekeep.md)。 | JerryLiu369 / Claude Opus 5.5 | [开始](https://jerryliu369.github.io/43gg/?app=tidekeep) |
+| 折桂 | 放置增量 | 移动玉斧连击扫花，折枝赚取桂花，点亮月宫图，打穿桂心迎来望月。 | JerryLiu369 / Claude Sonnet 5.5 + GPT-6.3-Astra | [开始](https://jerryliu369.github.io/43gg/?app=zhe-gui) |
 
 ## 本地运行
 
