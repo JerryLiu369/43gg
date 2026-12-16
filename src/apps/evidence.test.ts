@@ -55,3 +55,15 @@ test('拒绝重复命名和直接复用相同画面', t => {
   record('b', ['normal']);
   assert.throws(collect, /重复取景/);
 });
+
+test('日常试玩只取普通实机，桌面保留刷新，深入复盘仍要求完整过程', t => {
+  const { root, record, collect } = results(t);
+  record('a', ['normal'], false);
+  record('b', ['normal'], false, 'demo.mobile');
+  assert.throws(() => collectEvidence(root, 'demo', 'desktop', 'quick'), /game.reload/);
+  record('c', [], true);
+  for (const device of ['desktop', 'mobile'] as const) {
+    assert.equal(collectEvidence(root, 'demo', device, 'quick')[0].toString(), 'normal');
+  }
+  assert.throws(collect, /before、after、late/);
+});

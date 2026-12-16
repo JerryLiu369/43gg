@@ -39,7 +39,18 @@ export const APP_CATEGORY_LABELS: Record<AppCategory, string> = {
   arcade: '街机',
 };
 
+export const PLATFORM_LABELS = {
+  universal: '全平台',
+  'desktop-first': '桌面优先',
+  'desktop-only': '仅桌面',
+} as const;
+
 export interface WorkspaceAppEntry {
+  /** 留空沿用全平台。桌面优先支持基础触控，仅桌面允许依赖键鼠。 */
+  platform?: keyof typeof PLATFORM_LABELS;
+  /** 包内封面地址和轻量进度读取器，不得依赖游戏引擎。 */
+  coverUrl?: string;
+  readProgress?: (storage: Pick<Storage, 'getItem'>) => string | null;
   /** Stable slug used in URL routing (`?app=<id>`) and directory naming */
   id: string;
   /** Primary display title shown on the Home Hub card and top nav bar */

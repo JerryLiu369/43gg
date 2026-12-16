@@ -1,4 +1,4 @@
-import { APP_ID_ALIASES } from '../apps/registry.ts';
+import { APP_ID_ALIASES, APP_REGISTRY } from '../apps/registry.ts';
 
 export interface StorageReader {
   getItem(key: string): string | null;
@@ -575,6 +575,16 @@ export function readHubSnapshot(
     ['jian-feng', summarizeJianFeng(storage)],
     ['tidekeep', summarizeTidekeep(storage)],
   ];
+
+  for (const { id, readProgress } of APP_REGISTRY) {
+    if (!validSet.has(id) || !readProgress) continue;
+    try {
+      const text = readProgress(storage);
+      if (typeof text === 'string' && text.trim()) summaries.push([id, text]);
+    } catch {
+      // 单个游戏的损坏存档不影响其他卡片。
+    }
+  }
 
   for (const [id, text] of summaries) {
     if (text && validSet.has(id)) {
