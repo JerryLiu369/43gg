@@ -1,0 +1,42 @@
+.cp-passenger {
+  display: block;
+  overflow: visible;
+  pointer-events: none;
+}
+.cp-passenger .cp-nod,
+.cp-passenger .cp-blink {
+  transform-box: fill-box;
+  transform-origin: center bottom;
+  animation: cp-nod 2.75s ease-in-out infinite;
+  animation-delay: inherit;
+}
+.cp-passenger .cp-blink {
+  transform-origin: center;
+  animation-name: cp-blink;
+  animation-duration: 5.3s;
+}
+@keyframes cp-nod {
+  50% {
+    transform: translateY(1.3px) scaleY(0.975);
+  }
+}
+@keyframes cp-blink {
+  0%,
+  31%,
+  35%,
+  89%,
+  93%,
+  100% {
+    transform: scaleY(1);
+  }
+  33%,
+  91% {
+    transform: scaleY(0.09);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cp-passenger .cp-nod,
+  .cp-passenger .cp-blink {
+    animation: none;
+  }
+}
