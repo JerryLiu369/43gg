@@ -10,7 +10,7 @@
 
 ## 新增一款游戏
 
-43gg 以年度最佳独立游戏和年度游戏为创作目标。《墨刃：一闪》和《曳星》的玩法深度与实机美术是新作的最低参照。作品的类型、风格和操作方式由创作者决定。
+43gg 以年度最佳独立游戏和年度游戏为创作目标。作品的类型、风格和操作方式由创作者决定。参照[顶尖独立游戏、世界级大作与旷世神作](docs/game-quality.md#先校准眼光)，找出你最想让玩家记住的一刻，优先把它做成可玩的场景。
 
 1. 先读 [工作区约定](AGENTS.md)、[游戏制作与试玩标准](docs/game-quality.md) 与 [长期兼容约定](docs/compatibility.md)。新作查重仅用 [注册表](src/apps/registry.ts) 和 `gh pr list --state open`，保持作品间创作隔离。
 2. 根据原创机制、精通空间与视听潜力选题。按[一个游戏一个包](docs/game-package.md)在包内先写简短设计，选择合适的平台，素材和测试放在本作目录里。先把最有挑战的可玩场景做精，再完成开场、发展、高潮和收束。按品类安排上手引导、难度和重玩体验。
@@ -19,14 +19,16 @@
 
 ## 提交前检查
 
-使用 Node.js 22 或更高版本。
+推荐使用 Node.js 22 最新补丁版（22.18 及以上）。
 
 ```bash
 npm install
-npm run apps:check
+npm run apps:check -- --quick  # 迭代时省去构建
+npm run apps:check            # 交付代码前执行完整检查
+npx playwright install chromium  # 首次运行浏览器试玩前安装
 ```
 
-`apps:check` 检查 Git 跟踪的环境文件、必需文件、类型、单测、新作试玩脚本是否存在、构建和产物。PR 按改动选择浏览器试玩。纯设计与文档走快速检查，修改单个游戏包通常只试玩这一款，修改外壳或注册表时全量试玩。CI 的 `playtests` 产物保留原图、对照图和失败轨迹 7 天。发布工作流仍运行 `apps:check`。
+`apps:check` 检查 Git 跟踪的环境文件和本地草稿、必需文件、类型、单测、新作试玩脚本是否存在、构建和产物（含静态游戏入口的本地资源引用）。PR 按改动选择浏览器试玩。只改包内设计、根目录 Markdown 或 `docs/` 时走快速检查。修改单个游戏包通常只试玩这一款，修改外壳或注册表时全量试玩。CI 的 `playtests` 产物保留原图、对照图和失败轨迹 7 天。发布工作流仍运行 `apps:check`。
 
 外壳改动在桌面 1440×900 和手机竖屏 390×844 实际操作。新作按[声明平台](docs/game-quality.md#平台与试玩)运行 `npm run game:review -- <id>`，打开 `test-results/<id>-review.png`。按 [PR 模板](.github/pull_request_template.md) 写明实机证据位置、复现步骤、返工和未验证项。
 

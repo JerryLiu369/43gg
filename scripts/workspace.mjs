@@ -4,6 +4,7 @@ import path from 'node:path';
 import http from 'node:http';
 import { execFileSync, spawn } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
+import { checkStaticHtmlAssets, checkTrackedFiles } from './workspace-checks.mjs';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -147,53 +148,6 @@ function walkFiles(dir, extFilter) {
   return out;
 }
 
-function checkStaticHtmlAssets(htmlPath) {
-  const html = fs.readFileSync(htmlPath, 'utf8');
-  const attrRegex = /\b(?:src|href)=["']([^"']+)["']/gi;
-  let match;
-  const missing = [];
-  while ((match = attrRegex.exec(html)) !== null) {
-    const ref = match[1].trim();
-    if (
-      !ref ||
-      ref.startsWith('#') ||
-      ref.startsWith('http://') ||
-      ref.startsWith('https://') ||
-      ref.startsWith('data:') ||
-      ref.startsWith('mailto:') ||
-      ref.startsWith('//')
-    ) {
-      continue;
-    }
-    const cleanRef = ref.split('?')[0].split('#')[0];
-    const resolved = path.resolve(path.dirname(htmlPath), cleanRef.replace(/^\//, ''));
-    if (!fs.existsSync(resolved)) {
-      missing.push(ref);
-    }
-  }
-  if (missing.length > 0) {
-    throw new Error(`Missing local asset references in ${path.relative(ROOT_DIR, htmlPath)}: ${missing.join(', ')}`);
-  }
-}
-
-function checkNoTrackedEnvSecrets() {
-  try {
-    const tracked = execFileSync('git', ['ls-files'], { cwd: ROOT_DIR, encoding: 'utf8' })
-      .split('\n')
-      .map((s) => s.trim())
-      .filter(Boolean);
-    const badEnv = tracked.filter((f) => {
-      const base = path.basename(f);
-      return base.startsWith('.env') && base !== '.env.example' && !base.endsWith('.example');
-    });
-    if (badEnv.length > 0) {
-      throw new Error(`Tracked non-example env file(s) found: ${badEnv.join(', ')}`);
-    }
-  } catch (err) {
-    if (err.message.includes('Tracked non-example env')) throw err;
-  }
-}
-
 function verifyBuiltDist() {
   const distDir = path.join(ROOT_DIR, 'dist');
   const indexHtmlPath = path.join(distDir, 'index.html');
@@ -218,6 +172,7 @@ function verifyBuiltDist() {
       if (!fs.existsSync(distIndex)) {
         throw new Error(`Built dist missing static sub-app entry: dist/apps/${entry.name}/index.html`);
       }
+      checkStaticHtmlAssets(ROOT_DIR, distIndex);
     }
   }
 
@@ -238,9 +193,12 @@ function runBin(cmd, args, cwd) {
 
 function cmdCheck(argv) {
   const skipBuild = argv.includes('--quick');
-  console.log('1) Checking tracked .env rules...');
-  checkNoTrackedEnvSecrets();
-  console.log('   OK: no tracked .env files outside *.example\n');
+  console.log('1) 检查 Git 跟踪的本地文件…');
+  if (checkTrackedFiles(ROOT_DIR)) {
+    console.log('   通过，未跟踪环境配置、AI Studio 文件或本地草稿。');
+  } else {
+    console.warn('   没有 Git 索引，跳过已跟踪文件检查。');
+  }
 
   const projects = discoverApps();
   console.log(`2) Discovered ${projects.length} project(s): ${projects.map((p) => p.slug).join(', ')}\n`);
@@ -254,6 +212,9 @@ function cmdCheck(argv) {
     'AGENTS.md',
     'docs/compatibility.md',
     'docs/game-quality.md',
+    'docs/game-package.md',
+    'CONTRIBUTING.md',
+    '.github/pull_request_template.md',
     'playwright.config.ts',
     'playtests/game.ts',
     'kfl-spec.md',
@@ -277,9 +238,9 @@ function cmdCheck(argv) {
   runBin(tscBin, ['--noEmit'], ROOT_DIR);
   console.log('   OK: tsc --noEmit passed');
 
-  // Discover every *.test.ts under src/ so new games are picked up without editing this list.
+  // 两种包的测试都随游戏维护。
   runBin(process.execPath, ['--test', 'src/**/*.test.ts', 'apps/*/tests/*.test.ts'], ROOT_DIR);
-  console.log('   OK: unit tests passed (src/**/*.test.ts)');
+  console.log('   OK: unit tests passed (src/**/*.test.ts, apps/*/tests/*.test.ts)');
 
   if (!skipBuild) {
     const viteBin = path.join(ROOT_DIR, 'node_modules', '.bin', 'vite');
@@ -298,7 +259,7 @@ function cmdCheck(argv) {
       throw new Error(`Subproject ${p.dir} has neither index.html nor package.json`);
     }
     if (hasHtml && !hasPkg) {
-      checkStaticHtmlAssets(htmlPath);
+      checkStaticHtmlAssets(ROOT_DIR, htmlPath);
       console.log(`   OK: ${p.dir}/index.html asset references resolved`);
     }
     const jsFiles = walkFiles(p.absDir, (f) =>
