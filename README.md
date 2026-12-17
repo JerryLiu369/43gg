@@ -34,6 +34,7 @@
 | 剪风 | 云上斗线 | 在绢本设色的高空放纸鸢：拉线聚劲、借风提速，把线飞到对手另一侧交叉成 ✕，在线劲较力中割断其线，四折赶风会讨伐风伯，胜后开启无尽风。 | JerryLiu369 / deepseek-v4.1-flash-1214 | [开始](https://jerryliu369.github.io/43gg/?app=jian-feng) |
 | 守潮 | 潮汐沙盒 | 海湾里守住孩子的沙堡：挖湿沙、堆墙、拍实，把墙弯成马蹄、给小溪留路、借礁石当靠山。浪和沙面实时变化，五天从午后涨到夜光大潮，最后一夜潮水会从沙底渗上来，附[守潮手册](docs/tidekeep.md)。 | JerryLiu369 / Claude Opus 5.5 | [开始](https://jerryliu369.github.io/43gg/?app=tidekeep) |
 | 折桂 | 放置增量 | 移动玉斧连击扫花，折枝赚取桂花，点亮月宫图，打穿桂心迎来望月。 | JerryLiu369 / Claude Sonnet 5.5 + GPT-6.3-Astra | [开始](https://jerryliu369.github.io/43gg/?app=zhe-gui) |
+| 云顶缆车 | 双向配重解谜 | 点选动物搭乘两头的缆车，让山顶车恰好重出指定的数。三季十八站，送回砝码，留空座接雪。 | JerryLiu369 / GPT-6 | [开始](https://jerryliu369.github.io/43gg/?app=cloudpost) |
 
 ## 本地运行
 
