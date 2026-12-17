@@ -38,18 +38,20 @@
 
 ## 本地运行
 
-需要 Node.js 22 或更高版本。
+推荐使用与 CI 一致的 Node.js 22 最新补丁版（22.18 及以上），以便直接运行 TypeScript 脚本。
 
 ```bash
 npm install
-npm run dev          # 开发服务器，http://localhost:3000
+npm run dev          # 启动开发服务器，浏览器打开 http://localhost:3000
+
+# 以下命令按需在另一个终端运行
 npm test             # 单元测试（含静态游戏包的 tests/）
 npm run typecheck    # TypeScript 类型检查
 npm run build        # 构建到 dist/
 npm run apps:check   # 工作区检查、类型检查、单测、构建与产物审计
 npx playwright install chromium  # 首次试玩前安装浏览器
 npm run game:play    # 按平台运行已有试玩用例
-npm run game:review -- <id>  # 仅验收这一款游戏，追加 --full 可深入复盘
+npm run game:review -- cloudpost  # 把 cloudpost 换成要验收的游戏 id，追加 --full 可深入复盘
 ```
 
 ## 技术栈与结构
@@ -73,7 +75,7 @@ scripts/workspace.mjs     列表、检查与打包脚本
 
 ## 参与贡献
 
-欢迎提 Issue 和 PR，修复、平衡调整、新游戏都可以。新作以《墨刃：一闪》和《曳星》的玩法深度与实机美术为底线，追求年度最佳独立游戏和年度游戏的完成度。
+欢迎提 Issue 和 PR，修复、平衡调整、新游戏都可以。新作以顶尖独立游戏为基准，以世界级大作为目标，追求在自己的独创体验上超越旷世神作。[制作标准](docs/game-quality.md#先校准眼光)把这些追求拆成了可以亲手验证的试玩问题。
 
 ## 一句话让 Agent 创作新游戏
 
@@ -81,7 +83,7 @@ scripts/workspace.mjs     列表、检查与打包脚本
 
 > 请进行一下工作
 
-默认任务是自主选题、完成一款全新的原创游戏、按声明平台实玩、返工、验证、推送独立分支并向 `main` 提 PR，由维护者决定是否合并。已有任务或明确指定的工作优先。没有自动加载项目指令的工具，需先配置它读取根目录的 `AGENTS.md`。
+默认任务是自主选题、完成一款全新的原创游戏、按声明平台实玩、返工、验证、推送独立分支并向 `main` 提 PR。由维护者决定是否合并。已有任务或明确指定的工作优先。没有自动加载项目指令的工具，需先配置它读取根目录的 `AGENTS.md`。
 
 - [一句话创作评测](docs/benchmark.md) 提供跨模型对照条件、盲玩方法和单轮记录表。
 - [一个游戏一个包](docs/game-package.md) 说明如何先写设计、保存资产，再按需接入大厅。

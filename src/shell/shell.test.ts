@@ -229,17 +229,14 @@ test('workspace enforces vendored KFL skill, AGENTS.md memory bank, kfl-spec.md,
   );
 
   const readme = fs.readFileSync(path.join(REPO_ROOT, 'README.md'), 'utf8');
-  assert.match(readme, /月镜庭/);
-  assert.match(readme, /Kimi K3\.1 Pro/);
-  assert.match(readme, /墨刃：一闪/);
-  assert.match(readme, /天枢浑仪/);
-  assert.match(readme, /吉星包租公/);
-  assert.match(readme, /CHRONO STAGE/);
-  assert.match(readme, /经纬铁道/);
-  assert.match(readme, /方寸山河/);
-  assert.match(readme, /寸阴/);
-  assert.match(readme, /炽穹弹炉/);
-  assert.match(readme, /回响圣咏/);
+  const rows = readme.split('\n').filter(line => line.startsWith('|') && line.includes('?app='));
+  for (const app of APP_REGISTRY) {
+    const entries = rows.filter(row => row.includes(`?app=${app.id})`));
+    assert.equal(entries.length, 1, `README 游戏列表应包含一条 ${app.id} 直达链接`);
+    for (const value of [app.title, app.author, app.model]) {
+      assert.ok(entries[0].includes(value), `README 中 ${app.id} 的名称或署名缺少 ${value}`);
+    }
+  }
   assert.match(readme, /skills\/kasidia-frontend-law\/SKILL\.md/);
   assert.match(readme, /AGENTS\.md/);
   assert.doesNotMatch(readme, /README_zh\.md/);
