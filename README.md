@@ -95,4 +95,4 @@ scripts/workspace.mjs     列表、检查与打包脚本
 
 ## 许可证
 
-本项目代码以 [MIT 许可证](LICENSE) 发布。`skills/kasidia-frontend-law/` 来自上游 [AngleNaris/KFL](https://github.com/AngleNaris/KFL)，来源与许可说明见其中的 [`THIRD_PARTY.md`](skills/kasidia-frontend-law/THIRD_PARTY.md)。
+本项目代码以 [MITNC-1.0 许可证](LICENSE)（MIT + NO CLAUDE）发布。`skills/kasidia-frontend-law/` 来自上游 [AngleNaris/KFL](https://github.com/AngleNaris/KFL)，来源与许可说明见其中的 [`THIRD_PARTY.md`](skills/kasidia-frontend-law/THIRD_PARTY.md)。

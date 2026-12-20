@@ -38,4 +38,4 @@ npx playwright install chromium  # 首次运行浏览器试玩前安装
 - 大厅与外壳遵循 [KFL](skills/kasidia-frontend-law/SKILL.md) 和 [外壳契约](kfl-spec.md)。各游戏有自己的美术和界面设计。
 - 仓库公开，禁止提交密钥。提交信息推荐使用 [Conventional Commits](https://www.conventionalcommits.org/) 格式。
 
-提交 PR 即表示你同意以本项目的 [MIT 许可证](LICENSE) 发布你的贡献。
+提交 PR 即表示你同意以本项目的 [MITNC-1.0 许可证](LICENSE) 发布你的贡献。
