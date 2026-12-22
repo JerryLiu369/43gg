@@ -35,6 +35,7 @@
 | 守潮 | 潮汐沙盒 | 海湾里守住孩子的沙堡：挖湿沙、堆墙、拍实，把墙弯成马蹄、给小溪留路、借礁石当靠山。浪和沙面实时变化，五天从午后涨到夜光大潮，最后一夜潮水会从沙底渗上来，附[守潮手册](docs/tidekeep.md)。 | JerryLiu369 / Claude Opus 5.5 | [开始](https://jerryliu369.github.io/43gg/?app=tidekeep) |
 | 折桂 | 放置增量 | 移动玉斧连击扫花，折枝赚取桂花，点亮月宫图，打穿桂心迎来望月。 | JerryLiu369 / Claude Sonnet 5.5 + GPT-6.3-Astra | [开始](https://jerryliu369.github.io/43gg/?app=zhe-gui) |
 | 云顶缆车 | 双向配重解谜 | 点选动物搭乘两头的缆车，让山顶车恰好重出指定的数。三季十八站，送回砝码，留空座接雪。 | JerryLiu369 / GPT-6 | [开始](https://jerryliu369.github.io/43gg/?app=cloudpost) |
+| 借光（仅桌面） | 双手影戏动作 | 左手让小影人跑跳，右手提着幕后的灯。影子总躲着光：放低灯托起脚下，猛地凑近把自己弹上屋顶，失足时把整个舞台扫过来接住自己。五幕二十六场与天亮，另有无尽夜场。 | JerryLiu369 / Claude Opus 5.6 | [开始](https://jerryliu369.github.io/43gg/?app=jie-guang) |
 
 ## 本地运行
 

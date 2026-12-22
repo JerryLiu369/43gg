@@ -1,6 +1,7 @@
 import type { ComponentType } from 'react';
 import zheGui from './zhe-gui/entry.ts';
 import cloudpost from './cloudpost/entry.ts';
+import jieGuang from './jie-guang/entry.ts';
 
 export type AppRuntimeKind = 'react-lazy' | 'iframe';
 
@@ -506,6 +507,7 @@ export const APP_REGISTRY: WorkspaceAppEntry[] = [
   },
   zheGui,
   cloudpost,
+  jieGuang,
 ];
 
 /**

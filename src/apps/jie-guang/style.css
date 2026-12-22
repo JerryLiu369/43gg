@@ -1,0 +1,74 @@
+.jg { position: absolute; inset: 0; overflow: hidden; background: #0b0610; color: #ffeccb; user-select: none;
+  font-family: "Noto Serif SC", "Noto Serif CJK SC", "Source Han Serif SC", "Songti SC", STSong, SimSun, serif; }
+.jg canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+.jg[data-mode="play"] canvas, .jg[data-mode="night"] canvas, .jg[data-mode="title"] canvas { cursor: none; }
+.jg::after { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at center, transparent 58%, rgb(8 4 14 / .46)); }
+.jg[data-dawn]::after { opacity: .3; }
+.jg > div, .jg > p { z-index: 1; }
+.jg h2, .jg h3, .jg p, .jg dl, .jg dd { margin: 0; }
+.jg button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+.jg button:focus-visible { outline: 2px solid #ffd27a; outline-offset: 3px; }
+
+.jg-hud { position: absolute; inset: 0 0 auto; display: flex; justify-content: space-between; align-items: flex-start; padding: 16px 22px; pointer-events: none;
+  text-shadow: 0 1px 2px #0b0610, 0 0 12px #0b0610; }
+.jg-where { display: flex; align-items: center; gap: 12px; font-size: 17px; }
+.jg-where b { font-size: 22px; font-weight: 700; font-variant-numeric: tabular-nums; }
+.jg-where i, .jg-pick i { width: 18px; height: 18px; opacity: .32; background: currentColor;
+  clip-path: polygon(50% 50%, 50% 0, 86% 14%, 50% 50%, 100% 50%, 86% 86%, 50% 50%, 50% 100%, 14% 86%, 50% 50%, 0 50%, 14% 14%); }
+.jg-where i.on, .jg-pick i.on { opacity: 1; background: #ffd552; }
+.jg-tools { display: flex; gap: 4px; pointer-events: auto; font-size: 15px; }
+.jg-tools button { padding: 6px 12px; opacity: .82; text-shadow: inherit; }
+.jg-tools button:hover { opacity: 1; }
+
+.jg-hint { position: absolute; left: 50%; bottom: 26px; translate: -50% 0; max-width: 86%; padding: 9px 22px; font-size: 19px; pointer-events: none;
+  background: rgb(11 6 16 / .78); border-radius: 3px; text-align: center; }
+.jg-card { position: absolute; inset: 0 0 auto; top: 15%; text-align: center; pointer-events: none; animation: jg-card 3.2s both;
+  text-shadow: 0 0 22px #0b0610, 0 2px 4px #0b0610, 0 0 60px #0b0610; }
+.jg-card h2 { font-size: 78px; font-weight: 900; letter-spacing: .18em; margin-right: -.18em; }
+.jg-card p { font-size: 22px; margin-top: 8px; }
+@keyframes jg-card { 0% { opacity: 0; translate: 0 14px; } 14%, 78% { opacity: 1; translate: 0 0; } 100% { opacity: 0; } }
+.jg-done { position: absolute; left: 0; right: 0; top: 34%; display: flex; justify-content: center; align-items: baseline; gap: 20px; font-size: 24px; pointer-events: none;
+  text-shadow: 0 0 20px #0b0610, 0 2px 4px #0b0610, 0 0 40px #0b0610; }
+.jg-done b { font-size: 60px; font-variant-numeric: tabular-nums; }
+.jg-done span { color: #ffd552; }
+
+.jg-title { position: absolute; left: 0; right: 0; bottom: 17%; display: grid; justify-items: center; gap: 16px; pointer-events: none; }
+.jg-title p { font-size: 19px; padding: 6px 18px; background: rgb(11 6 16 / .72); border-radius: 3px; }
+.jg-title nav { display: flex; gap: 12px; pointer-events: auto; }
+.jg-title button, .jg-menu button { min-width: 132px; padding: 11px 24px; font-size: 20px; border: 1.5px solid #ffeccb; border-radius: 3px; background: rgb(11 6 16 / .72); }
+.jg-title button:hover, .jg-menu button:hover { background: #ffeccb; color: #2b1220; }
+.jg-title button.main, .jg-menu button.main { background: #d9341c; border-color: #d9341c; color: #fff3d8; font-weight: 700; }
+.jg-title button.main:hover, .jg-menu button.main:hover { background: #f04b2c; border-color: #f04b2c; }
+
+.jg-menu { position: absolute; inset: 0; display: grid; place-content: center; justify-items: stretch; gap: 11px; background: rgb(11 6 16 / .74); text-align: center; }
+.jg-menu h2 { font-size: 48px; margin-bottom: 8px; }
+.jg-menu dl { display: grid; grid-template-columns: repeat(3, auto); gap: 8px 26px; margin-top: 20px; font-size: 16px; }
+.jg-menu dl div { display: flex; gap: 9px; }
+.jg-menu dt { color: #ffd27a; }
+
+/* 尾声是白天，字换成墨色 */
+.jg[data-dawn] .jg-hud, .jg[data-dawn] .jg-card, .jg[data-dawn] .jg-done, .jg-end { color: #4a2233; text-shadow: none; }
+.jg[data-dawn] .jg-done span { color: #b8321c; }
+.jg-end { position: absolute; inset: 0 0 auto; top: 13%; display: grid; justify-items: center; gap: 12px; font-size: 21px; text-align: center; }
+.jg-end h2 { font-size: 84px; font-weight: 900; letter-spacing: .12em; margin-right: -.12em; }
+.jg-end nav { display: flex; gap: 12px; margin-top: 14px; }
+.jg-end button { min-width: 132px; padding: 11px 24px; border: 1.5px solid #4a2233; border-radius: 3px; }
+.jg-end button.main { background: #d9341c; border-color: #d9341c; color: #fff3d8; font-weight: 700; }
+.jg-end button:hover { background: #4a2233; border-color: #4a2233; color: #fff3d8; }
+
+.jg-pick { position: absolute; inset: 0; overflow: auto; padding: 26px max(28px, 7vw) 40px; background: #150b1a; }
+.jg-pick header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; }
+.jg-pick header h2 { font-size: 34px; }
+.jg-pick header button { font-size: 18px; padding: 8px 18px; border: 1.5px solid currentColor; border-radius: 3px; }
+.jg-pick section { display: grid; grid-template-columns: 92px 1fr; gap: 16px; padding: 11px 0; }
+.jg-pick h3 { font-size: 22px; padding-top: 12px; }
+.jg-pick section > div { display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr)); gap: 9px; }
+.jg-pick section button { position: relative; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 3px 8px; padding: 11px 14px; text-align: left; border-radius: 3px; background: var(--act); color: #fff6e2; }
+.jg-pick section button b { font-size: 17px; }
+.jg-pick section button span { grid-row: 2; font-size: 15px; font-variant-numeric: tabular-nums; }
+.jg-pick section button em { grid-row: 2; font-style: normal; font-size: 14px; color: #ffd552; }
+.jg-pick section button:hover:not(:disabled) { filter: brightness(1.25); }
+.jg-pick section button:disabled { opacity: .35; cursor: default; }
+[data-act="0"] { --act: #8a3a17; } [data-act="1"] { --act: #1f5f4c; } [data-act="2"] { --act: #74306b; }
+[data-act="3"] { --act: #1f528f; } [data-act="4"] { --act: #7a1c28; } [data-act="5"] { --act: #a4553c; }
+@media (prefers-reduced-motion: reduce) { .jg-card { animation: none; } }
