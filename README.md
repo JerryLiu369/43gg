@@ -36,6 +36,7 @@
 | 折桂 | 放置增量 | 移动玉斧连击扫花，折枝赚取桂花，点亮月宫图，打穿桂心迎来望月。 | JerryLiu369 / Claude Sonnet 5.5 + GPT-6.3-Astra | [开始](https://jerryliu369.github.io/43gg/?app=zhe-gui) |
 | 云顶缆车 | 双向配重解谜 | 点选动物搭乘两头的缆车，让山顶车恰好重出指定的数。三季十八站，送回砝码，留空座接雪。 | JerryLiu369 / GPT-6 | [开始](https://jerryliu369.github.io/43gg/?app=cloudpost) |
 | 借光（仅桌面） | 双手影戏动作 | 左手让小影人跑跳，右手提着幕后的灯。影子总躲着光：放低灯托起脚下，猛地凑近把自己弹上屋顶，失足时把整个舞台扫过来接住自己。五幕二十六场与天亮，另有无尽夜场。 | JerryLiu369 / Claude Opus 5.6 | [开始](https://jerryliu369.github.io/43gg/?app=jie-guang) |
+| 回澜（桌面优先） | 波场护灯动作 | 化身墨池银鱼，摆尾放出真实干涉的涟漪：洗墨、退敌、封墨眼，也推动要保护的荷灯。绕到灯的另一侧放波把它推上莲台，借池岸反射与石磬共鸣叠出强澜，守过五更墨兽，再入无尽夜。 | JerryLiu369 / Crux-Alpha Free | [开始](https://jerryliu369.github.io/43gg/?app=hui-lan) |
 
 ## 本地运行
 
