@@ -288,6 +288,15 @@ test('流程：五更墨兽溃散即胜利；鱼亡或灯尽即失败', () => {
   tick(g3, 1);
   assert.equal(g3.phase, 'gameover');
   assert.match(g3.result?.reason ?? '', /荷灯/);
+
+  // 无尽夜第一次失败时，结算夜数应从 1 起算
+  const g4 = running();
+  enterEndless(g4);
+  g4.fish.hp = 0;
+  tick(g4, 1);
+  assert.equal(g4.phase, 'gameover');
+  assert.equal(g4.result?.endless, true);
+  assert.equal(g4.result?.watch, 1);
 });
 
 test('无尽夜：种子生成确定、难度递增、每五轮墨兽回潮', () => {

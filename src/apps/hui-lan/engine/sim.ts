@@ -288,6 +288,7 @@ export function chooseBoon(g: GameState, id: import('./types.ts').BoonId): void 
   if (!def || !g.boonChoices.includes(id)) return;
   def.apply(g.mods);
   g.boons.push(id);
+  g.boonChoices = [];
   g.events.push({ type: 'boon' });
   const nextIndex = g.watchIndex + 1;
   loadWatch(g, nextIndex, g.endless);
@@ -1209,7 +1210,8 @@ function finishRun(g: GameState, won: boolean, reason: string): void {
     won,
     reason,
     score: g.score,
-    watch: g.watchIndex + 1,
+    // 战役更次为 watchIndex+1；无尽夜从通关后的第 1 夜起算（watchIndex 5 -> 1）
+    watch: g.endless ? g.watchIndex - 4 : g.watchIndex + 1,
     endless: g.endless,
     kills: g.kills,
     saved: g.docked,
